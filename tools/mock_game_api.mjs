@@ -73,14 +73,14 @@ export function createMock({ now = () => Math.floor(Date.now() / 1000), keys = K
         const t = tickets.get(j.ticket);
         if (!t || t.used || t.exp < now() || t.userId !== j.userId) return out(404, NA);
         t.used = true; const s = sessions.get(t.sid);
-        return out(200, { ok: true, role: s.teacherUserId && s.teacherUserId === j.userId ? 'teacher' : 'student', alias: t.alias, sessionSpec: s.spec });
+        return out(200, { ok: true, role: 'student', alias: t.alias, sessionSpec: s.spec });
       }
       if (req.method === 'POST' && seg.join('/') === 'route/claim') { const s = sessions.get(j.sessionId); if (!s) return out(404, NA); s.routeId ||= j.reservedServerId; return out(200, { reservedServerId: s.routeId }); }
       if (req.method === 'POST' && seg.join('/') === 'link/redeem') return out(200, NA); // linking not mocked
       if (seg[0] === 'sessions') {
         const s = sessions.get(seg[1]); if (!s) return out(404, NA);
         if (s.state === 'ended' && seg[2] !== 'end' && seg[2] !== 'commands') return out(410, { ok: false, reason: 'session_ended' });
-        if (req.method === 'GET' && seg[2] === 'spec') return out(200, { ...s.spec, requireApproval: s.requireApproval, teacherUserId: s.teacherUserId, serverNow: now() });
+        if (req.method === 'GET' && seg[2] === 'spec') return out(200, { ...s.spec, requireApproval: s.requireApproval, serverNow: now() });
         if (req.method === 'GET' && seg[2] === 'commands') { const after = Number(url.searchParams.get('after') || 0); return out(200, { commands: s.commands.filter((c) => c.seq > after), serverNow: now() }); }
         if (req.method === 'POST' && seg[2] === 'ack') { s.acks.push(j); return out(200, { ok: true }); }
         if (req.method === 'POST' && seg[2] === 'heartbeat') { s.heartbeats.push({ ...j, at: now() }); if (s.heartbeats.length > 100) s.heartbeats.shift(); return out(200, { ok: true, serverNow: now() }); }

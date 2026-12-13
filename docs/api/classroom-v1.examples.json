@@ -16,7 +16,7 @@
     "response": { "lessonId": "01", "workIds": ["w1", "w2"], "durationMin": 15, "capacity": 30,
       "activities": [{ "activityId": "colour-and-emotion", "gameActivityType": "TBD", "workIds": ["w1"], "durationMin": 15 }],
       "requireApproval": false, "accessibility": { "reducedMotion": false, "largeText": false, "noAudio": false },
-      "teacherUserId": null, "serverNow": 1765700000 }
+      "serverNow": 1765700000 }
   },
   "commands": {
     "request": "GET /game/v1/sessions/ses_01/commands?after=3",

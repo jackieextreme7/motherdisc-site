@@ -24,6 +24,9 @@ Both variants require the 60 s timestamp window and nonce replay rejection. The 
 `requireApproval` defaults to **false** in v1, and the website will not offer it until the in-game approval flow exists (the game refuses `requireApproval=true`).
 `join/validate` success carries the spec: `{ ok, sessionId, alias, requireApproval, sessionSpec: {lessonId, workIds, durationMin, capacity, activities[], accessibility}, route, ticket }`, so the game need not call `/spec` first.
 
+## 2c. Decision (2026-12-13): teacher is web-only in v1
+The website never collects, stores or sends a teacher's Roblox UserId. `sessionSpec` has no `teacherUserId`; `ticket/redeem` always returns `role: "student"`. The in-game teacher panel works only for offline/local sessions. Hosted sessions are driven from the teacher portal through commands (Start, Pause, Next, Lock, Remove, End) that the game polls. The link-code endpoints (`/link/redeem`, educator `/link-codes`) are therefore not part of v1; the mock returns `not_available` for `/link/redeem`.
+
 ## 3. Secrets
 Website side: two keys, `MW_KEY_1`/`MW_KEY_2`, stored only as Worker secrets. Game side: Roblox Secrets store if U5 is confirmed; if it is not available the key must not ship and v1 stops. Rotation as drafted: two active ids, rotate every 90 days, old key rejected 24 h after the new key is live. The owner creates and hands over keys; the website never emails or commits them.
 
