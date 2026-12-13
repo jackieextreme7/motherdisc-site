@@ -1,0 +1,47 @@
+# Classroom API v1: website side answer to the MASTERWORKS draft contract (2026-12-13)
+
+Status: AGREEMENT DRAFT. Nothing is hosted or built. Source of truth for endpoints, HMAC, codes and retention stays `MASTERWORKS-src/docs/design/classroom-backend-contract.md`. This file lists only the website's deltas and extra detail. Examples: `classroom-v1.examples.json`.
+
+## 1. Base URL
+`https://<project>.pages.dev/game/v1` (placeholder; the real host exists only after the owner connects Cloudflare Pages, see `docs/DEPLOY.md`). Educator API: `/api/edu/v1`. Use a config value for the host; do not hard-code it.
+
+## 2. Deltas from the draft
+1. **Polling, not long-poll.** One short poll per classroom server: `GET /sessions/{id}/commands?after=SEQ` every 3 s while a lesson is running, every 10 s while waiting in the lobby; add up to 20% jitter. Responses return immediately (`{"commands":[],"serverNow":...}`). Reason: free Workers quotas.
+2. **Heartbeat** every 5 s while running (as drafted); every 15 s while idle in a session. Server is stale after 20 s without one.
+3. **Rate limits and nonce replay are stored in the database**, so they hold across Worker instances. Limits as drafted. Over limit: HTTP 429 with `Retry-After`.
+4. **Errors**: `{ "ok": false, "reason": "<code>" }` for game endpoints. Codes: `not_available` (any join/ticket/link failure, deliberately generic), `bad_request`, `bad_signature`, `stale_timestamp`, `replayed_nonce`, `rate_limited`, `forbidden`, `session_ended`, `server_error`. HTTP: 400, 401 (signature/timestamp/nonce), 403, 404, 410 (ended), 429, 5xx. Treat any 5xx/timeout as "backend unavailable".
+5. **Signature**: as drafted. `path` is the URL path without host or query string (e.g. `/game/v1/join/validate`); `sha256(body)` is lowercase hex of the raw request bytes (empty body: hash of empty string). Content-Type `application/json`. Timestamp window 60 s, nonce 16 random bytes hex, remembered 10 min.
+6. **v1 routing**: until U2/U3/U6 are proven in Roblox, `route` is always `{ "reservedServerId": null }` and the code is validated inside the server that will host the lesson (one classroom server per session). The reserved-server fields stay in the schema so v1 clients keep working later.
+7. **Teacher control from the website** uses commands `start|pause|resume|next|spotlight|lock|unlock|admit|deny|admitAll|remove|rotateCode|end` as drafted. `discussion` and `extend` are accepted but optional for the game.
+8. **Idempotency**: every POST accepts an optional `requestId` (UUID); a repeated `requestId` within 10 min returns the first response.
+9. **Teacher link** via in-game link code stays as drafted (educator confirms the Roblox account name on the website). The website never sees student names.
+
+## 3. Secrets
+Website side: two keys, `MW_KEY_1`/`MW_KEY_2`, stored only as Worker secrets. Game side: Roblox Secrets store if U5 is confirmed; if it is not available the key must not ship and v1 stops. Rotation as drafted: two active ids, rotate every 90 days, old key rejected 24 h after the new key is live. The owner creates and hands over keys; the website never emails or commits them.
+
+## 4. Activity catalogue (what teachers choose from)
+The website owns the list of selectable activities. The game owns how each activity plays. Website record:
+```
+{ "activityId": "colour-and-emotion", "title": "...", "objective": "one sentence", "durationMin": 15,
+  "ages": "6-11", "workIds": ["<catalogue artwork id>", ...], "gameActivityType": "<your id>", "version": 1 }
+```
+The game receives, in `/sessions/{id}/spec`, `activities: [{activityId, gameActivityType, workIds, durationMin}]` and decides the rest. Needed from the Director: (a) the list of lesson ids and the in-game activity types you can run; (b) a stable file of artwork ids with `roblox.usableInGame` true (the website validates `workIds` against it; a copy checked in here, regenerated on request). The website will not state art-history facts; teacher-facing lesson text stays the Director's draft until reviewed.
+
+## 5. Progress the game sends (aggregates only)
+`POST /sessions/{id}/heartbeat` as drafted, with one extra object per activity:
+```
+"activity": { "id": "colour-and-emotion", "state": "running|finished", "started": 24, "finished": 19,
+              "correctFirstTry": 11, "attempts": 38, "hintsHist": [10,6,2,1], "medianSec": 140 },
+"choices": { "feeling:calm": 7, "feeling:excited": 5 },
+"playersPresent": 26, "clockRemainingSec": 612
+```
+Counts only: no alias, no UserId, no per-student rows, no free text. Roster events (`join|leave|removed` with alias) go to `/sessions/{id}/roster` as drafted. The website derives percentages.
+
+## 6. What the teacher portal shows
+Class code (large) and state; joined count and aliases (no names); admit/deny/remove when approval is on; per-activity started/finished, percent correct first try, median time, hint use, choices bars; a "stale" badge after 20 s without heartbeat; buttons Start, Pause, Next, Lock, End. Saved results (30 days) are listed per session. Nothing is shown that the game did not send.
+
+## 7. Mock for testing before deploy
+`classroom-v1.examples.json` holds request and response examples for every endpoint, including failures. A local mock that verifies signatures can be built from it; ask if the game worker wants one in this repo (`tools/mock_game_api.mjs`).
+
+## 8. Order of work
+No backend is deployed yet. Website work starts after the owner creates the Cloudflare and Supabase accounts and the Director reports U1 and U5 from a published test experience. Until then, build the game client against the mock.
