@@ -223,3 +223,7 @@ body.home{--bg:var(--ivory);--fg:var(--carbon);--muted:#51566a;--accent:var(--co
 .par-c93{background:#14132b;color:#f4eedc;--sun:#ffb347}
 .par-c93 .par-logo{font-family:"EB Garamond",serif;letter-spacing:.14em}
 .par-c93 .par-link,.par-c93 a{color:#ffb347}
+
+/* every gallery picture fills an identical 16:9 box, whatever the source size */
+.gallery img,.c93-grid img,.mw-walk img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
+.tile img{object-fit:cover}
