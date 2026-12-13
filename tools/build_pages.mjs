@@ -34,7 +34,9 @@ for (const p of PAGES) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${p.title}</title>
 <meta name="description" content="${p.desc}">
+<script src="/assets/boot.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/motion.css">
 ${p.css.map((c) => `<link rel="stylesheet" href="/assets/${c}.css">`).join('\n')}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -62,6 +64,7 @@ ${body.trim()}
   <nav aria-label="Footer"><a href="/#games">Games</a><a href="/parents/">Parents</a><a href="/masterworks/educators/">Education</a><a href="/teachers/">Teacher sign-in</a><a href="/join">Join a class</a></nav>
   <p>MOTHERDISC Interactive is independent and not affiliated with Roblox Corporation. Roblox is a trademark of Roblox Corporation. This site sets no tracking cookies.</p>
 </div></footer>
+<script src="/assets/motion.js" defer></script>
 </body>
 </html>
 `;

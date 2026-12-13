@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MOTHERDISC Interactive | Something wonderful is loading.</title>
 <meta name="description" content="MOTHERDISC Interactive is an independent studio making three original Roblox games: CALAMAMBA, MASTERWORKS and CITY 93.">
+<script src="/assets/boot.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/motion.css">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -26,61 +28,70 @@
   </nav>
 </div></header>
 <main id="main">
-<section class="home-hero">
+<section class="home-hero" data-hero>
   <div class="wrap">
     <div class="hero-panel">
-      <h1><span class="vh">MOTHERDISC Interactive. </span><span class="hero-line" aria-hidden="true">Something wonderful is loading.</span></h1>
-      <img class="hero-disc" src="/assets/brand/symbol-color-dark.svg" alt="" width="320" height="320">
-      <span class="pixels" aria-hidden="true"></span>
+      <div class="hg hg-grid" aria-hidden="true"></div>
+      <div class="hg hg-reg" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="mono">MDI / REV 1.0</span></div>
+      <div class="hg hg-film" aria-hidden="true"><div class="film-roll"><img src="/assets/calamamba/hero.jpg" alt="" width="1920" height="1080"><img src="/assets/masterworks/mw-plaza.jpg" alt="" width="928" height="418"><img src="/assets/city93/plaza.jpg" alt="" width="1112" height="625"><img src="/assets/calamamba/hero.jpg" alt="" width="1920" height="1080"><img src="/assets/masterworks/mw-plaza.jpg" alt="" width="928" height="418"><img src="/assets/city93/plaza.jpg" alt="" width="1112" height="625"></div></div>
+      <div class="hg hg-shapes" aria-hidden="true"><span class="sh-ring"></span><span class="sh-tri"></span><span class="sh-dots"></span><span class="sh-sq"></span></div>
+      <div class="hg hg-cgi" aria-hidden="true"><span class="floor"></span><span class="sphere"></span></div>
+      <div class="hg hg-disc"><div class="disc3d"><img src="/assets/brand/symbol-color-dark.svg" alt="" width="320" height="320"><span class="sheen" aria-hidden="true"></span></div></div>
+      <h1 class="hero-title"><span class="vh">MOTHERDISC Interactive. </span><span class="hl" aria-hidden="true"><span>Something</span> <span>wonderful</span> <span>is loading.</span></span></h1>
+      <div class="loadbar loadbar-live" aria-hidden="true"><span>Loading</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
 </section>
 
-<section class="tiles" id="games" aria-label="Games">
-  <div class="wrap tiles-in">
-    <a class="tile tile-cal" href="/calamamba/"><img src="/assets/calamamba/hero.jpg" alt="" width="1920" height="1080"><span class="tile-name"><small class="mono">MDI-001</small>CALAMAMBA</span><span class="tile-go" aria-hidden="true">&#8599;</span></a>
-    <a class="tile tile-mw" href="/masterworks/"><img src="/assets/masterworks/mw-plaza.jpg" alt="" width="928" height="418"><span class="tile-name"><small class="mono">MDI-002</small>MASTERWORKS</span><span class="tile-go" aria-hidden="true">&#8599;</span></a>
-    <a class="tile tile-c93" href="/city93/"><img src="/assets/city93/plaza.jpg" alt="" width="1112" height="625"><span class="tile-name"><small class="mono">MDI-003</small>CITY 93</span><span class="tile-go" aria-hidden="true">&#8599;</span></a>
-  </div>
-</section>
-
-<section class="poster poster-cal" id="calamamba">
-  <div class="wrap">
-    <div>
+<section class="shows" id="games" aria-label="Games">
+  <article class="show show-cal" id="calamamba" data-live>
+    <div class="show-art" data-reveal="iris">
+      <img class="s-bg" src="/assets/calamamba/hero.jpg" alt="" width="1920" height="1080">
+      <span class="peek" aria-hidden="true"></span>
+      <span class="star st1" aria-hidden="true"></span><span class="star st2" aria-hidden="true"></span><span class="star st3" aria-hidden="true"></span>
+      <span class="roll" aria-hidden="true"></span>
+    </div>
+    <div class="show-copy">
       <p class="catalogue num"><b>MDI-001</b></p>
-      <h2><img src="/assets/calamamba/logo.webp" alt="CALAMAMBA" width="1101" height="439"></h2>
+      <h2 class="s-title"><img src="/assets/calamamba/logo.webp" alt="CALAMAMBA" width="1101" height="439"></h2>
       <p class="tag">Roll a sticky ball. It picks up anything smaller.</p>
-      <a class="go" href="/calamamba/">See CALAMAMBA</a>
+      <a class="go stretched" href="/calamamba/"><span>See CALAMAMBA</span><i aria-hidden="true">&rarr;</i></a>
       <span class="state">Coming to Roblox</span>
     </div>
-    <figure class="art"><img src="/assets/calamamba/hero.jpg" alt="Illustration: a crew member pushes a huge pink ball covered in cups, bricks and bicycle wheels down a street" width="1920" height="1080" loading="lazy"></figure>
-  </div>
-</section>
+  </article>
 
-<section class="poster poster-mw flip" id="masterworks">
-  <div class="wrap">
-    <div>
+  <article class="show show-mw" id="masterworks" data-live>
+    <div class="show-art" data-reveal="curtain">
+      <div class="fan" aria-hidden="true">
+        <span class="card c1"><img src="/assets/masterworks/mw-reveal.jpg" alt="" width="928" height="522"></span>
+        <span class="card c2"><img src="/assets/masterworks/mw-binder.jpg" alt="" width="928" height="522"></span>
+        <span class="card c3"><img src="/assets/masterworks/mw-pack.jpg" alt="" width="928" height="522"></span>
+      </div>
+      <div class="arch"><img class="s-bg" src="/assets/masterworks/mw-plaza.jpg" alt="" width="928" height="418"><span class="light" aria-hidden="true"></span></div>
+    </div>
+    <div class="show-copy">
       <p class="catalogue num"><b>MDI-002</b></p>
-      <h2><img src="/assets/masterworks/logo.webp" alt="MASTERWORKS" width="1024" height="512"></h2>
-      <p class="tag">Open a pack. Meet a painting.</p>
-      <a class="go" href="/masterworks/">See MASTERWORKS</a>
+      <h2 class="s-title"><img src="/assets/masterworks/logo.webp" alt="MASTERWORKS" width="1024" height="512"></h2>
+      <p class="tag"><span class="foil">Open a pack. Meet a painting.</span></p>
+      <a class="go stretched" href="/masterworks/"><span>See MASTERWORKS</span><i aria-hidden="true">&rarr;</i></a>
       <span class="state">Coming to Roblox</span>
     </div>
-    <figure class="art"><img src="/assets/masterworks/mw-plaza.jpg" alt="In-game capture: the MASTERWORKS plaza with paintings on stands and a round painter in a coral beret" width="928" height="418" loading="lazy"></figure>
-  </div>
-</section>
+  </article>
 
-<section class="poster poster-c93" id="city93">
-  <div class="wrap">
-    <div>
+  <article class="show show-c93" id="city93" data-live>
+    <div class="show-art" data-reveal="scan">
+      <img class="s-bg" src="/assets/city93/plaza.jpg" alt="" width="1112" height="625">
+      <img class="s-slice" src="/assets/city93/plaza.jpg" alt="" width="1112" height="625" aria-hidden="true">
+      <span class="grain" aria-hidden="true"></span><span class="lamp l1" aria-hidden="true"></span><span class="lamp l2" aria-hidden="true"></span>
+    </div>
+    <div class="show-copy">
       <p class="catalogue num"><b>MDI-003</b></p>
-      <h2>CITY 93</h2>
+      <h2 class="s-title">CITY 93</h2>
       <p class="tag">The station clock says 9:03.<br>It has said 9:03 for a long time.</p>
-      <a class="go" href="/city93/">ENTER CITY 93</a>
+      <a class="go stretched" href="/city93/"><span>ENTER CITY 93</span><i aria-hidden="true">&rarr;</i></a>
       <span class="state">Coming to Roblox</span>
     </div>
-    <figure class="art"><img src="/assets/city93/plaza.jpg" alt="In-game capture: a night plaza under a violet sky with searchlights and a giant smiling cat sign" width="1112" height="625" loading="lazy"></figure>
-  </div>
+  </article>
 </section>
 
 <section class="home-about" id="about">
@@ -95,5 +106,6 @@
   <nav aria-label="Footer"><a href="/#games">Games</a><a href="/parents/">Parents</a><a href="/masterworks/educators/">Education</a><a href="/teachers/">Teacher sign-in</a><a href="/join">Join a class</a></nav>
   <p>MOTHERDISC Interactive is independent and not affiliated with Roblox Corporation. Roblox is a trademark of Roblox Corporation. This site sets no tracking cookies.</p>
 </div></footer>
+<script src="/assets/motion.js" defer></script>
 </body>
 </html>
