@@ -102,4 +102,41 @@
     dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
     dlg.addEventListener('close', function () { if (opener) opener.focus(); });
   }
+  /* 7. Interface sounds: original, synthesised in the browser, muted until switched on */
+  var foot = document.querySelector('.foot-compact nav');
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (foot && AC) {
+    var ctx = null, on = false;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'snd'; btn.setAttribute('aria-pressed', 'false');
+    btn.textContent = 'Sound: off'; foot.appendChild(btn);
+    var tone = function (f, d, type, v, slide) {
+      if (!on || !ctx) return;
+      var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v || .05, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + d + .02);
+    };
+    var sfx = {
+      tick: function () { tone(1320, .06, 'triangle', .03); },
+      press: function () { tone(220, .1, 'square', .04, 110); },
+      cal: function () { tone(520, .16, 'sine', .06, 980); },
+      mw: function () { tone(880, .5, 'sine', .035); tone(1320, .5, 'sine', .02); },
+      c93: function () { tone(110, .35, 'sawtooth', .025, 96); }
+    };
+    btn.addEventListener('click', function () {
+      on = !on;
+      if (on) { ctx = ctx || new AC(); if (ctx.state === 'suspended') ctx.resume(); }
+      btn.setAttribute('aria-pressed', String(on)); btn.textContent = 'Sound: ' + (on ? 'on' : 'off');
+      if (on) sfx.tick();
+    });
+    $('.frame-nav a, .go, .mw-btn, .btn').forEach(function (a) {
+      a.addEventListener('mouseenter', sfx.tick); a.addEventListener('pointerdown', sfx.press);
+    });
+    live.forEach(function (el) {
+      var k = el.classList.contains('show-cal') ? 'cal' : el.classList.contains('show-mw') ? 'mw' : 'c93';
+      el.addEventListener('mouseenter', sfx[k]);
+    });
+  }
 })();

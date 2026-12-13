@@ -202,3 +202,18 @@
 
 /* parallax depth per layer (kept in CSS so the page needs no inline styles) */
 .hg-reg{--d:.1}.hg-grid{--d:.15}.hg-film{--d:.3}.hg-shapes{--d:.5}.hg-cgi{--d:.7}.hg-disc{--d:.9}
+
+/* ---------- each game wipes in its own way (quick: under half a second) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  :root[data-go="calamamba"]::view-transition-new(root){animation:vt-cal .5s cubic-bezier(.3,1.5,.5,1) both}
+  :root[data-go="masterworks"]::view-transition-new(root){animation:vt-mw .55s cubic-bezier(.65,0,.2,1) both}
+  :root[data-go="city93"]::view-transition-new(root){animation:vt-c93 .5s steps(8,end) both}
+}
+@keyframes vt-cal{from{clip-path:circle(0% at 15% 92%)}to{clip-path:circle(150% at 15% 92%)}}
+@keyframes vt-mw{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes vt-c93{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* ---------- sound switch (off by default) ---------- */
+.snd{font:inherit;font-family:var(--mono,monospace);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:none;color:inherit;border:1px solid currentColor;border-radius:999px;padding:.35rem .8rem;min-height:36px;cursor:pointer;transition:background-color .2s,color .2s}
+.snd[aria-pressed="true"]{background:var(--cobalt-lt,#7f93ee);color:#0b0d14;border-color:transparent}
+.snd:active{transform:scale(.95)}
