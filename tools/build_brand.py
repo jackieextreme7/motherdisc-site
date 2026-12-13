@@ -86,10 +86,11 @@ def svg(w, h, body, title, bg=None):
     rect = f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ""
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" height="{h:.0f}" role="img" aria-label="{title}"><title>{title}</title>{rect}{body}</svg>\n'
 
+SLANT = -12  # the wordmark is set in a forward-leaning italic (skewed outlines)
 def word(x, y, fill):  # baseline at y
-    return f'<path transform="translate({x:.2f} {y:.2f})" d="{word_d}" fill="{fill}"/>'
+    return f'<path transform="translate({x:.2f} {y:.2f}) skewX({SLANT})" d="{word_d}" fill="{fill}"/>'
 def sub(x, y, fill):
-    return f'<path transform="translate({x:.2f} {y:.2f})" d="{sub_d}" fill="{fill}"/>'
+    return f'<path transform="translate({x:.2f} {y:.2f}) skewX({SLANT})" d="{sub_d}" fill="{fill}"/>'
 
 PAD = 40
 R = 100
