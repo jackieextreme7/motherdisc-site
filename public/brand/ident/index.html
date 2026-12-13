@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOTHERDISC startup ident</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/brand/ident/ident.css">
+</head>
+<body>
+<main class="stage" id="stage" aria-label="MOTHERDISC Interactive startup sequence">
+  <div class="scan" aria-hidden="true"></div>
+  <p class="read mono" aria-hidden="true"><span>READING DISC</span><i></i></p>
+  <img class="sym" src="/assets/brand/symbol-color-dark.svg" alt="" width="240" height="240">
+  <div class="words">
+    <img class="word" src="/assets/brand/interactive-white.svg" alt="MOTHERDISC Interactive">
+  </div>
+  <p class="tag mono"><span>Something wonderful is loading.</span></p>
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</main>
+<nav class="ctl">
+  <button id="skip" type="button">Skip (Esc)</button>
+  <button id="replay" type="button" hidden>Replay</button>
+  <label><input type="checkbox" id="sound"> Sound</label>
+  <a href="/">Back to site</a>
+</nav>
+<audio id="aud" preload="auto"><source src="/brand/ident/motherdisc-ident.ogg" type="audio/ogg"><source src="/brand/ident/motherdisc-ident.mp3" type="audio/mpeg"></audio>
+<script src="/brand/ident/ident.js"></script>
+</body>
+</html>

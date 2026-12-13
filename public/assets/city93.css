@@ -1,0 +1,46 @@
+/* CITY 93: a city "officially completed in 1993". Municipal software, navy
+   and putty, sodium light. No pure black; nothing on the reader's screen glitches.
+   Palette from the game's visual language document. */
+.g-city93{
+  --navy:#1b1a3a;--indigo:#2a2457;--hud:#14132b;--violet:#6b3fa0;--teal:#2f8c8a;--putty:#d8cfb8;--paper:#f4eedc;--sodium:#ffb347;--mustard:#e8b520;--lipstick:#d7263d;--cyan:#4fe3e0;
+  --bg:var(--paper);--fg:var(--navy);--muted:#5a5870;--accent:#8a2a3b;--rule:#1b1a3a40;
+}
+.g-city93 main{font-family:"EB Garamond",Georgia,serif;font-size:1.22rem;line-height:1.55}
+.g-city93 .h2{font-weight:500;letter-spacing:.01em}
+.g-city93 .eyebrow{font-family:"Special Elite",monospace;font-weight:400;letter-spacing:.14em;margin-bottom:.8rem}
+.c93-type{font-family:"Special Elite",monospace;font-size:1.05rem;line-height:1.6}
+
+.c93-hero{background:var(--paper);border-bottom:1px solid var(--navy)}
+.c93-hero-art{width:100%;height:min(56vh,30rem);min-height:15rem;object-fit:cover;object-position:50% 60%;border-bottom:1px solid var(--navy)}
+.c93-hero-copy{padding-block:clamp(1.2rem,3vw,2.2rem) clamp(1.4rem,3vw,2.4rem);color:var(--navy)}
+.c93-kicker{font-family:"Special Elite",monospace;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.c93-hero h1{font-weight:400;font-size:clamp(3rem,1.6rem + 8vw,7.5rem);letter-spacing:.14em;line-height:1;margin-top:.3rem}
+.c93-sub{font-style:italic;font-size:clamp(1.1rem,1rem + 1vw,1.6rem);margin-top:.2rem}
+
+/* departure-board strip */
+.c93-ticker{display:flex;gap:2.5rem;overflow:hidden;white-space:nowrap;background:var(--hud);color:var(--sodium);font-family:"Special Elite",monospace;font-size:.85rem;letter-spacing:.18em;padding:.55rem 1.25rem;justify-content:center}
+
+.c93-card{background:var(--hud);color:var(--paper);padding:1.5rem 1.6rem;border:1px solid var(--navy);outline:1px solid var(--putty);outline-offset:-7px;font-size:1.05rem}
+.c93-card h3{font-family:"Special Elite",monospace;font-weight:400;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sodium);margin-bottom:.6rem}
+.c93-card .c93-type{font-size:1.3rem;letter-spacing:.12em}
+.c93-card hr{border:0;border-top:1px solid #f4eedc40;margin:1.2rem 0}
+.c93-card .play{border:0;padding:0}
+.c93-card .play strong{font-family:"Special Elite",monospace;font-weight:400;color:var(--sodium)}
+.c93-card .play span{color:#cfc8dc}
+
+.c93-dark{background:var(--navy);color:var(--paper);--muted:#b9b4cc;--accent:var(--sodium);--rule:#f4eedc40}
+.c93-lead{max-width:60ch;margin-bottom:2rem}
+.c93-grid{display:grid;gap:1.5rem;grid-template-columns:1fr}
+@media (min-width:46rem){.c93-grid{grid-template-columns:1fr 1fr}.c93-grid .wide{grid-column:1/-1}}
+.c93-grid img{width:100%;border:1px solid var(--putty);background:var(--hud)}
+.c93-grid figcaption{font-family:"Special Elite",monospace;font-size:.82rem;letter-spacing:.04em;color:#cfc8dc}
+
+.c93-chapters{list-style:none;padding:0;border-top:1px solid var(--navy);margin-bottom:1.5rem}
+.c93-chapters li{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding-block:.6rem;border-bottom:1px solid var(--rule);text-transform:uppercase;letter-spacing:.1em;font-size:1.05rem}
+.c93-chapters span{font-family:"Special Elite",monospace;font-size:.78rem;letter-spacing:.14em;color:var(--muted);align-self:center}
+.c93-chapters .more{text-transform:none;letter-spacing:0;font-style:italic;color:var(--muted)}
+.c93-small{font-size:1.02rem;color:var(--muted)}
+
+.c93-notice{background:var(--putty);border-top:6px double var(--navy)}
+.c93-notice .facts,.c93-notice .facts>div{border-color:var(--navy)}
+.c93-notice dt{font-family:"Special Elite",monospace;font-weight:400;text-transform:uppercase;letter-spacing:.1em;font-size:.9rem;padding-top:.2rem}

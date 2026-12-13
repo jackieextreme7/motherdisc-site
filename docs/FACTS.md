@@ -1,0 +1,9 @@
+# Where page facts come from (checked against each game repository on 2026-12-13)
+
+Read-only research, nothing edited in the game folders. "Unverified" means built in code but not confirmed by a playtest.
+
+**CALAMAMBA** (`Documents\CALAMAMBA`): tagline in `BRAND\changes\TS_U.md` item 2; premise `BRAIN\CALAMAMBA_MASTER_CONTEXT.md`; controls from the pause screen text in `src\backups\Interface__TS_U__20261212-0000.luau`; three playable solo levels `BRAIN\STUDIO_STATUS.md`; 4v4 only bot-tested `BRAIN\RELEASE_GATES.md`; SPLATAMAMBA rules `BRAIN\SPLAT_AUDIT.md`; purchases and odds not quoted (owner confirmation pending, `BRAIN\MONETIZATION_COMPLIANCE.md`); no age rating recorded; build unpublished (`PRODUCTION_STATUS.md`). Images: `PUBLISH_ASSETS\final|raw` (AI-generated, labelled Illustration) and `BRAIN\captures` (real, low resolution).
+
+**MASTERWORKS** (`Documents\MASTERWORKS-src`): ~120 works, 8 artists, binders of 15, 5-card packs, 3 welcome packs, rarity/edition odds, trading gate level 5 / 7 days: `catalogue\*`, `src\ReplicatedStorage\Config.luau`, `docs\PRODUCTION_REGISTER.md`. Classroom design: `docs\design\classroom-mode.md`, `classroom-backend-contract.md`; lessons copied from `docs\design\lessons` into `server\content\lessons`. Robux products have id 0 (not on sale). Education text unverified against sources. Images: four real captures; logo and monogram from `MASTERWORKS-archive-2026-11\assets\ui` (the in-game logo).
+
+**CITY 93** (`Documents\C93-Roblox-Source`, branch `redevelopment`): premise paraphrased from `production\NARRATIVE\EPISODE_ONE_GRAPH.md` (spoiler-light; later chapters deliberately not listed); content guidance from `production\ASCENSION\HORROR_MAP.md`, `KNOWN_ISSUES.md`; no rating, no release, no logo exist. Images: real QA captures under `production\QA\captures`. `ART_SAFETY.md` rules applied (no legible real-world names).

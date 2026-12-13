@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 378" width="378" height="378" role="img" aria-label="MOTHERDISC symbol"><title>MOTHERDISC symbol</title><g transform="translate(189.10 189.10)">
+  <mask id="mblackab" maskUnits="userSpaceOnUse" x="-300.0" y="-300.0" width="600.0" height="600.0">
+    <rect x="-300.0" y="-300.0" width="600.0" height="600.0" fill="#fff"/><circle r="100.00" fill="#000"/>
+  </mask>
+  <g mask="url(#mblackab)"><g transform="rotate(-24)"><path d="M -142.00 0 A 142.00 40.00 0 0 1 142.00 0" fill="none" stroke="#191B24" stroke-width="11.00" stroke-linecap="butt"/></g></g>
+  <mask id="mblacka" maskUnits="userSpaceOnUse" x="-200.0" y="-200.0" width="400.0" height="400.0">
+    <rect x="-200.0" y="-200.0" width="400.0" height="400.0" fill="#fff"/>
+    <g transform="rotate(-24)"><path d="M -142.00 0 A 142.00 40.00 0 0 0 142.00 0" fill="none" stroke="#000" stroke-width="29.00" stroke-linecap="butt"/></g>
+    <circle r="24.00" fill="#000"/>
+    <path d="M -7.81 44.32 A 45.00 45.00 0 1 1 38.97 -22.50" fill="none" stroke="#000" stroke-width="3.20" stroke-linecap="round"/><path d="M -53.69 31.00 A 62.00 62.00 0 1 1 47.49 39.85" fill="none" stroke="#000" stroke-width="3.20" stroke-linecap="round"/><path d="M -68.42 -39.50 A 79.00 79.00 0 0 1 68.42 -39.50" fill="none" stroke="#000" stroke-width="3.20" stroke-linecap="round"/><path d="M 74.24 27.02 A 79.00 79.00 0 0 1 39.50 68.42" fill="none" stroke="#000" stroke-width="3.20" stroke-linecap="round"/>
+  </mask>
+  <g mask="url(#mblacka)">
+    <circle r="100.00" fill="#191B24"/>
+  </g>
+  <circle r="9.50" fill="#191B24"/>
+  <g transform="rotate(-24)"><path d="M -142.00 0 A 142.00 40.00 0 0 0 142.00 0" fill="none" stroke="#191B24" stroke-width="11.00" stroke-linecap="butt"/></g>
+</g></svg>

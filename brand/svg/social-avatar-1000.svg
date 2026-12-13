@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="MOTHERDISC"><title>MOTHERDISC</title><rect width="1000" height="1000" fill="#191B24"/><g transform="translate(500.00 500.00)">
+  <mask id="mavb" maskUnits="userSpaceOnUse" x="-810.0" y="-810.0" width="1620.0" height="1620.0">
+    <rect x="-810.0" y="-810.0" width="1620.0" height="1620.0" fill="#fff"/><circle r="270.00" fill="#000"/>
+  </mask>
+  <g mask="url(#mavb)"><g transform="rotate(-24)"><path d="M -383.40 0 A 383.40 108.00 0 0 1 383.40 0" fill="none" stroke="#7F93EE" stroke-width="29.70" stroke-linecap="butt"/></g></g>
+  <mask id="mav" maskUnits="userSpaceOnUse" x="-540.0" y="-540.0" width="1080.0" height="1080.0">
+    <rect x="-540.0" y="-540.0" width="1080.0" height="1080.0" fill="#fff"/>
+    <g transform="rotate(-24)"><path d="M -383.40 0 A 383.40 108.00 0 0 0 383.40 0" fill="none" stroke="#000" stroke-width="78.30" stroke-linecap="butt"/></g>
+    <circle r="64.80" fill="#000"/>
+    <path d="M -21.10 119.65 A 121.50 121.50 0 1 1 105.22 -60.75" fill="none" stroke="#000" stroke-width="8.64" stroke-linecap="round"/><path d="M -144.97 83.70 A 167.40 167.40 0 1 1 128.24 107.60" fill="none" stroke="#000" stroke-width="8.64" stroke-linecap="round"/><path d="M -184.72 -106.65 A 213.30 213.30 0 0 1 184.72 -106.65" fill="none" stroke="#000" stroke-width="8.64" stroke-linecap="round"/><path d="M 200.44 72.95 A 213.30 213.30 0 0 1 106.65 184.72" fill="none" stroke="#000" stroke-width="8.64" stroke-linecap="round"/>
+  </mask>
+  <g mask="url(#mav)">
+    <circle r="270.00" fill="#E7E6DE"/>
+  </g>
+  <circle r="25.65" fill="#E7E6DE"/>
+  <g transform="rotate(-24)"><path d="M -383.40 0 A 383.40 108.00 0 0 0 383.40 0" fill="none" stroke="#7F93EE" stroke-width="29.70" stroke-linecap="butt"/></g>
+</g></svg>
