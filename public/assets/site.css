@@ -91,26 +91,16 @@ figure figcaption{font-size:.85rem;color:var(--muted);padding-top:.5rem}
 body.home{--bg:var(--ivory);--fg:var(--carbon);--muted:#51566a;--accent:var(--cobalt);--rule:rgba(25,27,36,.3)}
 .home-hero{padding-block:clamp(1rem,3vw,2rem)}
 .home-hero .wrap{display:grid;gap:1.2rem;align-items:stretch}
-@media (min-width:56rem){.home-hero .wrap{grid-template-columns:1.9fr 1fr}}
 .hero-panel{position:relative;overflow:hidden;border-radius:6px;background:radial-gradient(40rem 24rem at 90% 0%,#2c3772 0%,transparent 70%),var(--carbon);color:var(--ivory);padding:clamp(1.5rem,4vw,3.2rem);min-height:21rem;display:flex;flex-direction:column;justify-content:flex-end;gap:1.2rem}
-.hero-line{display:block;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(2.4rem,1.2rem + 5vw,4.6rem);line-height:1.02;max-width:11ch;position:relative;z-index:1}
+.hero-line{display:block;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(2.4rem,1.2rem + 5vw,4.6rem);line-height:1.02;max-width:14ch;position:relative;z-index:1}
 .hero-panel .lede{color:#d8dae3;max-width:40ch;position:relative;z-index:1;font-size:1.05rem}
 .hero-disc{position:absolute;right:-3.5rem;top:-3rem;width:min(60%,20rem);opacity:.95;filter:drop-shadow(0 0 40px rgba(127,147,238,.28))}
 .pixels{position:absolute;right:clamp(1rem,4vw,3rem);bottom:clamp(1rem,3vw,2rem);width:7.2rem;height:4.8rem;background:repeating-conic-gradient(var(--cobalt-lt) 0 25%,transparent 0 50%) 0 0/1.2rem 1.2rem;-webkit-mask:linear-gradient(135deg,transparent 10%,#000 100%);mask:linear-gradient(135deg,transparent 10%,#000 100%);opacity:.8}
 .loadbar{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);position:relative;z-index:1}
 .loadbar i{display:block;width:clamp(10px,2.4vw,18px);height:9px;background:#2f3447}
 .loadbar i.on{background:var(--cobalt-lt)}
-.hero-side{display:flex;align-items:center;justify-content:center}
-.window{width:min(100%,25rem);border:2px solid var(--carbon);background:var(--carbon);color:var(--ivory);box-shadow:6px 6px 0 var(--cobalt)}
-.window-bar{display:flex;justify-content:space-between;align-items:center;padding:.25rem .6rem;background:var(--carbon);color:var(--silver);border-bottom:1px solid #3a3f55;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.window-bar b{font-weight:500}
-.window-body{display:grid;grid-template-columns:auto 1fr;gap:.9rem;padding:.9rem;align-items:center}
-.window-body p{font-size:.9rem;line-height:1.45;color:#d8dae3}
-.window-body strong{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;color:var(--cobalt-lt);margin-bottom:.2rem}
-.mother-anim{width:7.8rem;aspect-ratio:341/190;background:#000 url("brand/mother.png") center/cover;image-rendering:pixelated;border:1px solid #3a3f55}
 @media (prefers-reduced-motion:no-preference){
-  .mother-anim{background:#000 url("brand/mother-strip.webp") 0 0/1200% 100%;animation:mother 1.6s steps(12,jump-none) infinite}
-  @keyframes mother{to{background-position:100% 0}}
+    @keyframes mother{to{background-position:100% 0}}
 }
 
 .tiles{padding-bottom:clamp(1.5rem,4vw,3rem)}
@@ -118,7 +108,7 @@ body.home{--bg:var(--ivory);--fg:var(--carbon);--muted:#51566a;--accent:var(--co
 @media (min-width:44rem){.tiles-in{grid-template-columns:repeat(3,1fr)}}
 .tile{position:relative;display:flex;flex-direction:column;border:1px solid var(--carbon);border-radius:6px;overflow:hidden;background:var(--ivory);color:var(--carbon);text-decoration:none}
 .tile img{aspect-ratio:16/10;width:100%;object-fit:cover}
-.tile-name{display:block;padding:.9rem 4rem 1rem 1rem;font-size:1.5rem;line-height:1.1;letter-spacing:.01em}
+.tile-name{display:block;padding:.9rem 3rem 1rem 1rem;font-size:clamp(1.05rem,.6rem + 1.6vw,1.5rem);overflow-wrap:anywhere;line-height:1.1;letter-spacing:.01em}
 .tile-name small{display:block;font-size:.72rem;letter-spacing:.14em;color:var(--cobalt);margin-bottom:.2rem}
 .tile-cal .tile-name{font-family:"Fredoka",var(--body);font-weight:700;font-style:italic}
 .tile-mw .tile-name{font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-weight:400}

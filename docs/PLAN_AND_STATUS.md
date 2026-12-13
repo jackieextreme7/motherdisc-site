@@ -48,7 +48,6 @@ Visible copy cut by roughly three quarters. Game pages are now logo, art, one li
 1. Approve MOTHERDISC as the public name, and authorise a proper clearance check (trademark search, domains, Roblox group, social handles) before anything public. No purchases made.
 2. Hosting and domain: who pays, and which provider.
 3. Auth: build password reset/MFA ourselves, or use a provider?
-4. Is Mother (the old woman mascot) the studio mascot, and may she be redrawn at higher resolution?
 5. Does the ident play in each game? (MASTERWORKS has a standing "no intro" rule; CITY 93 wants the mark inside the world.)
 6. May we upload the brand assets and audio to Roblox for the three games (owner step)?
 7. First teacher accounts: who are the invited pilot teachers? (Standing rule: no school contact without you.)

@@ -39,7 +39,7 @@ All three are SIL Open Font Licence; the site serves its own copies, nothing is 
 - Catalogue numbers: MDI-001 CALAMAMBA, MDI-002 MASTERWORKS, MDI-003 CITY 93.
 - A blinking block cursor after the tagline; a ten-block loading bar.
 - Mono, spaced, upper-case micro-labels.
-- **Mother**, the studio mascot: the grinning old woman at the joystick, kept from the previous studio logo, cropped without lettering (`public/assets/brand/mother.png`, 12-frame strip `mother-strip.webp`). She is pixel art: scale in whole numbers, `image-rendering: pixelated`. She appears on the studio site and may appear in credits; she does not appear inside a game's play space unless that game's director chooses. Source art is only 341 px wide; a clean redraw is an open owner decision.
+- No mascot. The old mascot was dropped by the owner (2026-12-13).
 
 ## Voice
 Plain, dry, a little strange, sure of itself. Short sentences. No hype words, no "epic", no exclamation marks. Say what a thing is, then one odd true detail. For parents and teachers: say what the game contains and what we do not know yet. Never claim a rating, a review, a release or a test that has not happened.
