@@ -29,9 +29,8 @@ const csrfField = (ctx) => html`<input type="hidden" name="csrf" value="${ctx.cs
 function layout({ title, body, ctx = null, student = false, script = null, bodyClass = '' }) {
   const nav = student
     ? html`<span class="frame-note">MASTERWORKS classroom</span>`
-    : html`<nav class="frame-nav" aria-label="Games">
-        <a href="/calamamba/">CALAMAMBA</a><a href="/masterworks/">MASTERWORKS</a><a href="/city93/">CITY 93</a>
-        <a href="/teachers/" aria-current="page">Teachers</a>
+    : html`<nav class="frame-nav" aria-label="Main">
+        <a href="/#games">Games</a><a href="/masterworks/educators/">Education</a><a href="/teachers/" aria-current="page">Teachers</a>
       </nav>`;
   const sub = ctx
     ? html`<div class="portal-bar"><div class="wrap portal-bar-in">
@@ -52,12 +51,12 @@ function layout({ title, body, ctx = null, student = false, script = null, bodyC
 <link rel="stylesheet" href="/assets/portal.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<meta name="theme-color" content="#191b24">
+<meta name="theme-color" content="#e7e6de">
 </head>
 <body class="g-masterworks portal ${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="frame"><div class="wrap frame-in">
-  <a class="frame-brand" href="/" aria-label="MOTHERDISC Interactive, home"><img src="/assets/brand/symbol-color-dark.svg" alt="" width="34" height="34"><img class="wm" src="/assets/brand/wordmark-white.svg" alt="" width="100" height="15"></a>
+  <a class="frame-brand" href="/" aria-label="MOTHERDISC Interactive, home"><img src="/assets/brand/horizontal-color.svg" alt="" width="2000" height="520"></a>
   ${nav}
 </div></header>
 ${sub}

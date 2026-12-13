@@ -8,16 +8,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = [
   { src: 'home.html', out: 'index.html', nav: '', css: [], cls: 'home', title: 'MOTHERDISC Interactive | Something wonderful is loading.',
     desc: 'MOTHERDISC Interactive is an independent studio making three original Roblox games: CALAMAMBA, MASTERWORKS and CITY 93.' },
-  { src: 'calamamba.html', out: 'calamamba/index.html', nav: 'calamamba', css: ['calamamba'], cls: 'g-calamamba', title: 'CALAMAMBA | MOTHERDISC',
+  { src: 'calamamba.html', out: 'calamamba/index.html', nav: 'games', css: ['calamamba'], cls: 'g-calamamba', title: 'CALAMAMBA | MOTHERDISC',
     desc: 'CALAMAMBA: roll a sticky ball through a toy universe on the last day of its clearance sale. In development at MOTHERDISC Interactive.' },
-  { src: 'masterworks.html', out: 'masterworks/index.html', nav: 'masterworks', css: ['masterworks'], cls: 'g-masterworks', title: 'MASTERWORKS | MOTHERDISC',
+  { src: 'masterworks.html', out: 'masterworks/index.html', nav: 'games', css: ['masterworks'], cls: 'g-masterworks', title: 'MASTERWORKS | MOTHERDISC',
     desc: 'MASTERWORKS: collect real paintings as cards, fill artist binders and build your own museum. In development at MOTHERDISC Interactive.' },
   { src: 'educators.html', out: 'masterworks/educators/index.html', nav: 'teachers', css: ['masterworks'], cls: 'g-masterworks', title: 'MASTERWORKS for educators | MOTHERDISC',
     desc: 'How MASTERWORKS is meant to be used in a classroom, what exists today, and how the classroom code system protects pupils.' },
-  { src: 'city93.html', out: 'city93/index.html', nav: 'city93', css: ['city93'], cls: 'g-city93', title: 'CITY 93 | MOTHERDISC',
+  { src: 'city93.html', out: 'city93/index.html', nav: 'games', css: ['city93'], cls: 'g-city93', title: 'CITY 93 | MOTHERDISC',
     desc: 'CITY 93: a linear, single-player surreal horror adventure in a city where the clock has said 9:03 for a long time. In development at MOTHERDISC Interactive.' },
 ];
-const NAV = [['calamamba', '/calamamba/', 'CALAMAMBA'], ['masterworks', '/masterworks/', 'MASTERWORKS'], ['city93', '/city93/', 'CITY 93'], ['teachers', '/teachers/', 'Teachers']];
+const NAV = [['games', '/#games', 'Games'], ['teachers', '/masterworks/educators/', 'Education'], ['about', '/#about', 'About']];
 
 for (const p of PAGES) {
   const body = fs.readFileSync(path.join(root, 'pages', p.src), 'utf8');
@@ -33,7 +33,7 @@ ${p.css.map((c) => `<link rel="stylesheet" href="/assets/${c}.css">`).join('\n')
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#191b24">
+<meta name="theme-color" content="${p.cls === 'g-city93' ? '#191b24' : '#e7e6de'}">
 <meta property="og:site_name" content="MOTHERDISC Interactive">
 <meta property="og:title" content="${p.title}">
 <meta property="og:description" content="${p.desc}">
@@ -43,8 +43,8 @@ ${p.css.map((c) => `<link rel="stylesheet" href="/assets/${c}.css">`).join('\n')
 <body class="${p.cls}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="frame"><div class="wrap frame-in">
-  <a class="frame-brand" href="/" aria-label="MOTHERDISC Interactive, home"><img src="/assets/brand/symbol-color-dark.svg" alt="" width="34" height="34"><img class="wm" src="/assets/brand/wordmark-white.svg" alt="" width="100" height="15"></a>
-  <nav class="frame-nav" aria-label="Games">
+  <a class="frame-brand" href="/" aria-label="MOTHERDISC Interactive, home"><img src="/assets/brand/horizontal-color${p.cls === 'g-city93' ? '-dark' : ''}.svg" alt="" width="2000" height="520"></a>
+  <nav class="frame-nav" aria-label="Main">
     ${NAV.map(([id, href, label]) => `<a href="${href}"${id === p.nav ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
   </nav>
 </div></header>
