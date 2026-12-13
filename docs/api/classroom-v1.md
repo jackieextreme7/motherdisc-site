@@ -43,5 +43,8 @@ Class code (large) and state; joined count and aliases (no names); admit/deny/re
 ## 7. Mock for testing before deploy
 `classroom-v1.examples.json` holds request and response examples for every endpoint, including failures. A local mock that verifies signatures can be built from it; ask if the game worker wants one in this repo (`tools/mock_game_api.mjs`).
 
+## 7b. Mock server (built)
+Run: `node tools/mock_game_api.mjs` (default `http://127.0.0.1:8787/game/v1`, key id `1` secret `mock-key-1-not-a-secret`, id `2` `mock-key-2-not-a-secret`; override with `PORT`, `MW_KEY_1`, `MW_KEY_2`). It verifies HMAC, the 60 s window and nonce replay, and implements join/validate, ticket/redeem, route/claim, spec, commands, ack, heartbeat, roster, end. Local helpers (unsigned, mock only): `POST /mock/sessions` returns `{sessionId, joinCode}`; `POST /mock/sessions/:id/commands` `{type,args}` queues a teacher command; `GET /mock/sessions/:id` shows state. It is not the real backend and keeps everything in memory. Roblox cannot call 127.0.0.1 from a live server; use it from Studio only if the owner permits, or test the signer in plain Luau against the examples.
+
 ## 8. Order of work
 No backend is deployed yet. Website work starts after the owner creates the Cloudflare and Supabase accounts and the Director reports U1 and U5 from a published test experience. Until then, build the game client against the mock.
