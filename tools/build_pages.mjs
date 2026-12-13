@@ -16,6 +16,10 @@ const PAGES = [
     desc: 'How MASTERWORKS is meant to be used in a classroom, what exists today, and how the classroom code system protects pupils.' },
   { src: 'parents.html', out: 'parents/index.html', nav: 'parents', css: ['masterworks'], cls: 'g-parents', title: 'Parent guide | MOTHERDISC',
     desc: 'Plain answers for parents about CALAMAMBA, MASTERWORKS and CITY 93: content, other players, spending and privacy.' },
+  { src: 'teachers-soon.html', out: 'teachers/index.html', nav: 'education', css: ['masterworks'], cls: 'g-masterworks', title: 'Teacher tools | MOTHERDISC',
+    desc: 'Teacher tools for MASTERWORKS classrooms are coming soon.' },
+  { src: 'join-soon.html', out: 'join/index.html', nav: 'education', css: ['masterworks'], cls: 'g-masterworks', title: 'Join a class | MOTHERDISC',
+    desc: 'Class codes for MASTERWORKS are not open yet.' },
   { src: 'city93.html', out: 'city93/index.html', nav: 'games', css: ['city93'], cls: 'g-city93', title: 'CITY 93 | MOTHERDISC',
     desc: 'CITY 93: a linear, single-player surreal horror adventure in a city where the clock has said 9:03 for a long time. In development at MOTHERDISC Interactive.' },
 ];
