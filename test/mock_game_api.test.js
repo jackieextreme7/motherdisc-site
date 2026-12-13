@@ -29,6 +29,7 @@ test('mock: signatures, replay, window, join, ticket, commands', async () => {
   assert.equal((await call('POST', '/game/v1/join/validate', { code: mk.joinCode, userId: 2 }, { nonce })).json.reason, 'replayed_nonce');
   const ok = await call('POST', '/game/v1/join/validate', { code: mk.joinCode, userId: 3 });
   assert.equal(ok.json.ok, true);
+  assert.ok(Array.isArray(ok.json.sessionSpec.activities));
   assert.equal((await call('POST', '/game/v1/ticket/redeem', { ticket: ok.json.ticket, userId: 3 })).json.role, 'student');
   assert.equal((await call('POST', '/game/v1/ticket/redeem', { ticket: ok.json.ticket, userId: 3 })).json.reason, 'not_available');
   await fetch(`${base}/mock/sessions/${mk.sessionId}/commands`, { method: 'POST', body: JSON.stringify({ type: 'start' }) });
@@ -41,5 +42,9 @@ test('mock: signatures, replay, window, join, ticket, commands', async () => {
   assert.equal((await call('GET', `/game/v1/sessions/${mk.sessionId}/spec`)).status, 410);
   for (let i = 0; i < 5; i++) await call('POST', '/game/v1/join/validate', { code: 'BADBAD', userId: 77 });
   assert.equal((await call('POST', '/game/v1/join/validate', { code: 'BADBAD', userId: 77 })).status, 429);
+  // bearer-key variant (Roblox Secrets)
+  const bearer = async (key, nonceSuffix) => (await fetch(base + '/game/v1/join/validate', { method: 'POST', body: JSON.stringify({ code: 'ZZZZZZ', userId: 5 }), headers: { 'content-type': 'application/json', 'x-mw-key': key, 'x-mw-timestamp': String(t), 'x-mw-nonce': 'bearer' + nonceSuffix } }));
+  assert.equal((await bearer(KEYS[2], 'a')).status, 404); // authenticated, code simply not available
+  assert.equal((await bearer('nope', 'b')).status, 401);
   close();
 });

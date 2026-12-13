@@ -16,6 +16,14 @@ Status: AGREEMENT DRAFT. Nothing is hosted or built. Source of truth for endpoin
 8. **Idempotency**: every POST accepts an optional `requestId` (UUID); a repeated `requestId` within 10 min returns the first response.
 9. **Teacher link** via in-game link code stays as drafted (educator confirms the Roblox account name on the website). The website never sees student names.
 
+## 2b. Amendment (accepted 2026-12-13): bearer key for Roblox
+A Roblox Secret (`HttpService:GetSecret`) is opaque to Luau, so a game server cannot compute an HMAC with it. Therefore `/game/v1/*` accepts either credential:
+- **Roblox variant (v1 default):** header `X-MW-Key: <long random secret>` over TLS, plus `X-MW-Timestamp`, `X-MW-Nonce` (16 random bytes hex) and, on POSTs, `requestId`. No signature. Two keys valid at once for rotation; compared in constant time; the key is never logged or echoed.
+- **HMAC variant (optional, non-Roblox callers such as the mock/tests):** `X-MW-Key-Id` + `X-MW-Signature` as in section 2 above.
+Both variants require the 60 s timestamp window and nonce replay rejection. The bearer variant is weaker (a leaked key can be used directly, there is no body integrity beyond TLS), so: keys are long (at least 32 random bytes), per environment, rotated at least every 90 days, revoked at once on suspicion, and the server applies its per-key and per-session rate limits.
+`requireApproval` defaults to **false** in v1, and the website will not offer it until the in-game approval flow exists (the game refuses `requireApproval=true`).
+`join/validate` success carries the spec: `{ ok, sessionId, alias, requireApproval, sessionSpec: {lessonId, workIds, durationMin, capacity, activities[], accessibility}, route, ticket }`, so the game need not call `/spec` first.
+
 ## 3. Secrets
 Website side: two keys, `MW_KEY_1`/`MW_KEY_2`, stored only as Worker secrets. Game side: Roblox Secrets store if U5 is confirmed; if it is not available the key must not ship and v1 stops. Rotation as drafted: two active ids, rotate every 90 days, old key rejected 24 h after the new key is live. The owner creates and hands over keys; the website never emails or commits them.
 

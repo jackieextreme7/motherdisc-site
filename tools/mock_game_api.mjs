@@ -1,6 +1,6 @@
 // Local MOCK of the /game/v1 classroom API, for testing a Roblox client. NOT the real backend.
 // Run:  node tools/mock_game_api.mjs        (port 8787; env PORT, MW_KEY_1, MW_KEY_2)
-// Verifies HMAC signatures, 60 s timestamp window and nonce replay, as in docs/api/classroom-v1.md.
+// Verifies the key (X-MW-Key bearer, or HMAC signature), 60 s timestamp window and nonce replay, as in docs/api/classroom-v1.md.
 // Mock helpers (no signature, local only):
 //   POST /mock/sessions            {requireApproval?}  -> {sessionId, joinCode}
 //   POST /mock/sessions/:id/commands {type,args}       -> {seq}
@@ -37,12 +37,18 @@ export function createMock({ now = () => Math.floor(Date.now() / 1000), keys = K
       }
       if (!p.startsWith('/game/v1/')) return reply(res, 404, { ok: false, reason: 'not_found' });
       // ---- signature ----
-      const h = req.headers, ts = Number(h['x-mw-timestamp']), nonce = h['x-mw-nonce'], key = keys[h['x-mw-key-id']];
-      if (!key || !h['x-mw-signature'] || !nonce) return reply(res, 401, { ok: false, reason: 'bad_signature' });
+      const h = req.headers, ts = Number(h['x-mw-timestamp']), nonce = h['x-mw-nonce'];
+      if (!nonce) return reply(res, 401, { ok: false, reason: 'bad_signature' });
       if (!Number.isFinite(ts) || Math.abs(now() - ts) > 60) return reply(res, 401, { ok: false, reason: 'stale_timestamp' });
-      const want = crypto.createHmac('sha256', key).update([req.method, p, h['x-mw-timestamp'], nonce, sha(body)].join('\n')).digest('hex');
-      const got = String(h['x-mw-signature']);
-      if (got.length !== want.length || !crypto.timingSafeEqual(Buffer.from(got), Buffer.from(want))) return reply(res, 401, { ok: false, reason: 'bad_signature' });
+      const eq = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+      let authed = false;
+      if (h['x-mw-key']) { // Roblox Secrets variant: bearer key in a header, over TLS, no signature
+        authed = Object.values(keys).some((k) => eq(String(h['x-mw-key']), k));
+      } else if (keys[h['x-mw-key-id']] && h['x-mw-signature']) {
+        const want = crypto.createHmac('sha256', keys[h['x-mw-key-id']]).update([req.method, p, h['x-mw-timestamp'], nonce, sha(body)].join('\n')).digest('hex');
+        authed = eq(String(h['x-mw-signature']), want);
+      }
+      if (!authed) return reply(res, 401, { ok: false, reason: 'bad_signature' });
       for (const [n, t] of nonces) if (now() - t > 600) nonces.delete(n);
       if (nonces.has(nonce)) return reply(res, 401, { ok: false, reason: 'replayed_nonce' });
       nonces.set(nonce, now());
@@ -61,7 +67,7 @@ export function createMock({ now = () => Math.floor(Date.now() / 1000), keys = K
         const alias = ['Blue Heron', 'Red Fox', 'Green Newt', 'Gold Finch'][s.roster.length % 4] + ' ' + (s.roster.length + 1);
         const ticket = s.requireApproval ? null : rnd(32); if (ticket) tickets.set(ticket, { sid: s.id, userId: j.userId, alias, used: false, exp: now() + 60 });
         s.roster.push({ t: 'validated', alias });
-        return out(200, { ok: true, sessionId: s.id, alias, requireApproval: s.requireApproval, route: { reservedServerId: null, teleportPlaceId: null }, ticket });
+        return out(200, { ok: true, sessionId: s.id, alias, requireApproval: s.requireApproval, sessionSpec: s.spec, route: { reservedServerId: null, teleportPlaceId: null }, ticket });
       }
       if (req.method === 'POST' && seg.join('/') === 'ticket/redeem') {
         const t = tickets.get(j.ticket);

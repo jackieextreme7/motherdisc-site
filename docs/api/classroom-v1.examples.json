@@ -3,11 +3,12 @@
   "note": "Examples only. Values are made up. No endpoint exists yet.",
   "signing": {
     "headers": ["X-MW-Key-Id", "X-MW-Timestamp", "X-MW-Nonce", "X-MW-Signature"],
+    "robloxVariantHeaders": ["X-MW-Key", "X-MW-Timestamp", "X-MW-Nonce"],
     "stringToSign": "POST\n/game/v1/join/validate\n1765700000\n9f2c0a41d7b5e8aa3c6d1f0b92e47a15\n<sha256-hex-of-body>"
   },
   "joinValidate": {
     "request": { "code": "7KQ4MD", "userId": 123456, "lobbyJobId": "job-guid", "serverJobId": "job-guid", "placeId": 1, "requestId": "6d6b0c0e-0000-4000-8000-000000000001" },
-    "okResponse": { "ok": true, "sessionId": "ses_01", "alias": "Blue Heron 4", "requireApproval": false, "route": { "reservedServerId": null, "teleportPlaceId": null }, "ticket": "OPAQUE" },
+    "okResponse": { "ok": true, "sessionId": "ses_01", "alias": "Blue Heron 4", "requireApproval": false, "sessionSpec": { "lessonId": "01", "workIds": ["w1"], "durationMin": 15, "capacity": 30, "activities": [{ "activityId": "colour-and-emotion", "gameActivityType": "match-artist", "workIds": ["w1"], "durationMin": 15 }], "accessibility": { "reducedMotion": false, "largeText": false, "noAudio": false } }, "route": { "reservedServerId": null, "teleportPlaceId": null }, "ticket": "OPAQUE" },
     "failResponse": { "ok": false, "reason": "not_available" },
     "rateLimited": { "ok": false, "reason": "rate_limited", "retryAfterSec": 600 }
   },
