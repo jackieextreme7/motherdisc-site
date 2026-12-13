@@ -12,12 +12,14 @@ const PAGES = [
     desc: 'CALAMAMBA: roll a sticky ball through a toy universe on the last day of its clearance sale. In development at MOTHERDISC Interactive.' },
   { src: 'masterworks.html', out: 'masterworks/index.html', nav: 'games', css: ['masterworks'], cls: 'g-masterworks', title: 'MASTERWORKS | MOTHERDISC',
     desc: 'MASTERWORKS: collect real paintings as cards, fill artist binders and build your own museum. In development at MOTHERDISC Interactive.' },
-  { src: 'educators.html', out: 'masterworks/educators/index.html', nav: 'teachers', css: ['masterworks'], cls: 'g-masterworks', title: 'MASTERWORKS for educators | MOTHERDISC',
+  { src: 'educators.html', out: 'masterworks/educators/index.html', nav: 'education', css: ['masterworks'], cls: 'g-masterworks', title: 'MASTERWORKS for educators | MOTHERDISC',
     desc: 'How MASTERWORKS is meant to be used in a classroom, what exists today, and how the classroom code system protects pupils.' },
+  { src: 'parents.html', out: 'parents/index.html', nav: 'parents', css: ['masterworks'], cls: 'g-parents', title: 'Parent guide | MOTHERDISC',
+    desc: 'Plain answers for parents about CALAMAMBA, MASTERWORKS and CITY 93: content, other players, spending and privacy.' },
   { src: 'city93.html', out: 'city93/index.html', nav: 'games', css: ['city93'], cls: 'g-city93', title: 'CITY 93 | MOTHERDISC',
     desc: 'CITY 93: a linear, single-player surreal horror adventure in a city where the clock has said 9:03 for a long time. In development at MOTHERDISC Interactive.' },
 ];
-const NAV = [['games', '/#games', 'Games'], ['teachers', '/masterworks/educators/', 'Education'], ['about', '/#about', 'About']];
+const NAV = [['games', '/#games', 'Games'], ['education', '/masterworks/educators/', 'Education'], ['parents', '/parents/', 'Parents'], ['about', '/#about', 'About']];
 
 for (const p of PAGES) {
   const body = fs.readFileSync(path.join(root, 'pages', p.src), 'utf8');
@@ -51,14 +53,10 @@ ${p.css.map((c) => `<link rel="stylesheet" href="/assets/${c}.css">`).join('\n')
 <main id="main">
 ${body.trim()}
 </main>
-<footer class="frame-foot"><div class="wrap">
-  <div class="foot-grid">
-    <div><img class="foot-logo" src="/assets/brand/lockup-color-dark.svg" alt="MOTHERDISC Interactive" width="300" height="230"><p class="foot-tag">Something wonderful is loading.</p></div>
-    <div><h2>Games</h2><ul><li><a href="/calamamba/">CALAMAMBA</a></li><li><a href="/masterworks/">MASTERWORKS</a></li><li><a href="/city93/">CITY 93</a></li></ul></div>
-    <div><h2>Parents</h2><ul><li><a href="/calamamba/#parents">CALAMAMBA guide</a></li><li><a href="/masterworks/#parents">MASTERWORKS guide</a></li><li><a href="/city93/#content">CITY 93 content guidance</a></li></ul></div>
-    <div><h2>Teachers</h2><ul><li><a href="/masterworks/educators/">MASTERWORKS for educators</a></li><li><a href="/teachers/">Teacher portal</a></li><li><a href="/join">Students: join a class</a></li></ul></div>
-  </div>
-  <p>MOTHERDISC Interactive is not affiliated with Roblox Corporation. Roblox is a trademark of Roblox Corporation. This website sets no advertising or tracking cookies and loads nothing from other companies. For safety concerns inside a game, use Roblox’s own report tools; parental controls live in your Roblox account settings. A privacy notice and terms will be published before this site goes live.</p>
+<footer class="frame-foot"><div class="wrap foot-compact">
+  <a href="/" aria-label="MOTHERDISC Interactive, home"><img class="foot-logo" src="/assets/brand/horizontal-color-dark.svg" alt="" width="2000" height="520"></a>
+  <nav aria-label="Footer"><a href="/#games">Games</a><a href="/parents/">Parents</a><a href="/masterworks/educators/">Education</a><a href="/teachers/">Teacher sign-in</a><a href="/join">Join a class</a></nav>
+  <p>MOTHERDISC Interactive is independent and not affiliated with Roblox Corporation. Roblox is a trademark of Roblox Corporation. This site sets no tracking cookies.</p>
 </div></footer>
 </body>
 </html>

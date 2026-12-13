@@ -57,3 +57,12 @@
 .g-calamamba .facts dt{font-weight:700;color:var(--ink)}
 .g-calamamba .facts{border-color:var(--ink)}
 .g-calamamba .facts>div{border-color:#26222e44}
+
+.g-calamamba .cta-strip{background:var(--ink);color:var(--paper)}
+.g-calamamba .soon b{background:var(--yellow)}
+.g-calamamba .parent-link{color:var(--yellow)}
+.g-calamamba .feats img{border:4px solid var(--ink);box-shadow:6px 6px 0 var(--pink)}
+.g-calamamba .feats .splat{box-shadow:6px 6px 0 var(--yellow)}
+.g-calamamba .feats li:nth-child(2) img{box-shadow:6px 6px 0 var(--teal)}
+.g-calamamba .feats h3{font-weight:700}
+.g-calamamba .gallery img{border:4px solid var(--ink);border-radius:4px}

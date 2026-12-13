@@ -44,3 +44,10 @@
 .c93-notice{background:var(--putty);border-top:6px double var(--navy)}
 .c93-notice .facts,.c93-notice .facts>div{border-color:var(--navy)}
 .c93-notice dt{font-family:"Special Elite",monospace;font-weight:400;text-transform:uppercase;letter-spacing:.1em;font-size:.9rem;padding-top:.2rem}
+
+.g-city93 .cta-row{margin-top:1.8rem}
+.g-city93 .soon{color:var(--navy);border-color:var(--navy);font-family:"Special Elite",monospace}
+.g-city93 .soon b{background:var(--sodium);font-weight:400}
+.c93-intro .c93-line{font-size:clamp(1.3rem,1rem + 1.6vw,2rem);line-height:1.4}
+.c93-short{margin-top:1rem;font-size:1.4rem;font-style:italic}
+.g-city93 .parent-link{color:var(--accent)}

@@ -133,9 +133,9 @@ export function createPortal({ store, now = Date.now }) {
 
   function createClassroom(teacher, { label, activityId }) {
     label = String(label || '').trim().replace(/\s+/g, ' ').slice(0, 40);
-    if (!label) throw new PortalError('bad_label', 'Give the session a short label, such as "Year 5, Tuesday".');
     const activity = getActivity(activityId);
     if (!activity) throw new PortalError('bad_activity', 'Choose an activity from the list.');
+    if (!label) label = activity.title;
     const open = store.filter('classrooms', (c) => c.teacherId === teacher.id && isOpen(c));
     if (open.length >= LIMITS.maxOpenClassroomsPerTeacher) {
       throw new PortalError('too_many', 'End one of your open sessions before starting another.');

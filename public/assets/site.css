@@ -160,9 +160,9 @@ body.home{--bg:var(--ivory);--fg:var(--carbon);--muted:#51566a;--accent:var(--co
 .poster-c93 .art img{border:1px solid #d8cfb8;outline:1px solid #14132b;outline-offset:-6px}
 .poster-c93 .go{border:1px solid #ffb347;color:#ffb347;font-family:"Special Elite",monospace;letter-spacing:.08em}
 
-.home-people,.home-about{background:var(--ivory)}
-.home-about{border-top:2px solid var(--carbon)}
-.home-about .note{font-family:var(--mono);font-size:.85rem;color:var(--muted);align-self:end}
+.home-about{background:var(--ivory);border-top:2px solid var(--carbon);padding-block:1.6rem}
+.about-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;align-items:center;font-weight:600}
+.about-links{display:flex;gap:1.5rem}.about-links a{display:inline-flex;min-height:44px;align-items:center}
 .home-people h2{font-family:var(--display);font-weight:400}
 .people-list{list-style:none;padding:0;display:grid;gap:0;border-top:1px solid var(--rule)}
 .people-list li{padding-block:1.1rem;border-bottom:1px solid var(--rule);display:grid;gap:.2rem}
@@ -171,3 +171,65 @@ body.home{--bg:var(--ivory);--fg:var(--carbon);--muted:#51566a;--accent:var(--co
 
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .status-table{min-width:34rem}
+
+/* ---------- compact footer ---------- */
+.foot-compact{display:grid;gap:1rem 2rem;align-items:center}
+@media (min-width:54rem){.foot-compact{grid-template-columns:auto 1fr;}.foot-compact p{grid-column:1/-1}}
+.foot-compact .foot-logo{width:12rem;margin:-1rem 0 -1rem -1.4rem}
+.foot-compact nav{display:flex;flex-wrap:wrap;gap:0 1.4rem;justify-content:flex-start}
+@media (min-width:54rem){.foot-compact nav{justify-content:flex-end}}
+.foot-compact nav a{display:inline-flex;min-height:44px;align-items:center;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ivory)}
+.foot-compact nav a:hover{color:var(--cobalt-lt);text-decoration:underline}
+.foot-compact p{font-size:.8rem;color:#9aa0b4;max-width:80ch}
+.frame-foot{padding-block:1.4rem}
+
+/* ---------- game page furniture ---------- */
+.cta-strip{background:var(--ink,var(--carbon));color:var(--paper,var(--ivory));border-bottom:3px solid currentColor}
+.cta-in,.cta-row{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:center}
+.cta-in{padding-block:.5rem}
+.soon{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.3rem 1.2rem;border:2px dashed currentColor;border-radius:999px;font-weight:600;font-size:.95rem}
+.soon b{background:var(--sun,#ffe400);color:#000;padding:.05rem .6rem;border-radius:999px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.parent-link,.par-link{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:.25em}
+.gallery{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:44rem){.gallery{grid-template-columns:1fr 1fr}.gallery .wide{grid-column:1/-1}}
+.gallery figure{overflow:hidden}
+.gallery img,.c93-grid img,.feats img{width:100%;transition:transform .5s ease}
+@media (hover:hover){.gallery figure:hover img,.c93-grid figure:hover img,.feats li:hover img{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.gallery img,.c93-grid img,.feats img{transition:none}.gallery figure:hover img,.c93-grid figure:hover img,.feats li:hover img{transform:none}}
+.gallery figure{overflow:hidden;position:relative}
+.gallery figcaption{position:absolute;left:.6rem;bottom:.6rem;background:rgba(0,0,0,.65);color:#fff;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .5rem;border-radius:2px;pointer-events:none}
+.feats{list-style:none;padding:0;display:grid;gap:1.4rem;grid-template-columns:1fr;margin-top:1.4rem}
+@media (min-width:44rem){.feats{grid-template-columns:repeat(3,1fr)}}
+.feats li{overflow:hidden}
+.feats li>img,.feats .splat{aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:.8rem}
+.feats h3{font-size:1.5rem;line-height:1.1}
+.feats p{margin-top:.2rem}
+
+/* ---------- parent guide ---------- */
+.g-parents{--bg:var(--ivory);--fg:var(--carbon);--muted:#51566a;--accent:var(--cobalt);--rule:rgba(25,27,36,.3)}
+.par-hero{padding-block:clamp(2rem,5vw,3.5rem) 1.5rem}
+.par-hero h1{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(2.4rem,1.4rem + 4.5vw,4.6rem);line-height:1;letter-spacing:-.01em}
+.par-lede{margin-top:.8rem;max-width:44ch;font-size:1.15rem}
+.par-jump{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.par-jump a{display:inline-flex;align-items:center;min-height:48px;padding:.4rem 1.2rem;border:2px solid var(--carbon);font-weight:700;text-decoration:none;letter-spacing:.06em}
+.par-jump a:hover{background:var(--carbon);color:var(--ivory)}
+.par{padding-block:clamp(2rem,5vw,3.5rem);border-top:2px solid var(--carbon)}
+.par-in{display:grid;gap:1.5rem 3rem}
+@media (min-width:54rem){.par-in{grid-template-columns:18rem 1fr}.par-in>header{position:sticky;top:1rem;align-self:start}.par-in>.more,.par-in>.par-link{grid-column:2}}
+.par header img{width:min(100%,15rem)}
+.par-logo{font-size:2.8rem;line-height:1}
+.par-age{margin-top:.8rem;font-size:.95rem}
+.qa{display:grid;gap:0;border-top:2px solid currentColor}
+.qa>div{display:grid;gap:.15rem 2rem;padding-block:.9rem;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+@media (min-width:44rem){.qa>div{grid-template-columns:13rem 1fr}}
+.qa dt{font-weight:700}
+.qa .warn{background:color-mix(in srgb,var(--sun,#ffb347) 35%,transparent);padding-inline:.8rem;margin-inline:-.8rem}
+.more{border:2px solid currentColor;padding:.2rem 1rem}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.more p{padding-bottom:.8rem;max-width:60ch}
+.par-cal{background:#f6efe0;color:#26222e;font-family:"Fredoka",var(--body);--sun:#ffe400}
+.par-mw{background:#fffaf0;color:#22212b;--sun:#ffc83d}
+.par-mw h1,.par-mw .par-logo{font-family:"DM Serif Display",serif}
+.par-c93{background:#14132b;color:#f4eedc;--sun:#ffb347}
+.par-c93 .par-logo{font-family:"EB Garamond",serif;letter-spacing:.14em}
+.par-c93 .par-link,.par-c93 a{color:#ffb347}

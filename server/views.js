@@ -30,11 +30,11 @@ function layout({ title, body, ctx = null, student = false, script = null, bodyC
   const nav = student
     ? html`<span class="frame-note">MASTERWORKS classroom</span>`
     : html`<nav class="frame-nav" aria-label="Main">
-        <a href="/#games">Games</a><a href="/masterworks/educators/">Education</a><a href="/teachers/" aria-current="page">Teachers</a>
+        <a href="/#games">Games</a><a href="/masterworks/educators/" aria-current="page">Education</a><a href="/parents/">Parents</a><a href="/#about">About</a>
       </nav>`;
   const sub = ctx
     ? html`<div class="portal-bar"><div class="wrap portal-bar-in">
-        <nav aria-label="Teacher portal"><a href="/teachers/dashboard">Classroom sessions</a><a href="/teachers/resources">Lessons and resources</a></nav>
+        <nav aria-label="Teacher portal"><a href="/teachers/dashboard">My classrooms</a><a href="/teachers/resources">Activities</a><a href="/teachers/help">Help</a></nav>
         <form method="post" action="/teachers/sign-out" class="inline">${csrfField(ctx)}
           <span class="who">${ctx.teacher.name}</span><button class="linkish" type="submit">Sign out</button></form>
       </div></div>`
@@ -84,30 +84,26 @@ export function errorPage(status, message, ctx = null) {
 
 export function teacherLanding({ error, notice, email } = {}) {
   return layout({
-    title: 'Teacher portal',
+    title: 'Teacher sign-in',
     body: html`
     <section class="split">
       <div>
-        <p class="eyebrow">MASTERWORKS for classrooms</p>
-        <h1>Teacher portal</h1>
-        <p class="lede">Lesson plans, teaching notes and live classroom sessions for teachers using MASTERWORKS to teach looking at art.</p>
-        <ul class="ticks">
-          <li>Start a session and share a six-character code with the room.</li>
-          <li>Students join with the code alone. They are given a colour-and-tool nickname, such as “Cobalt Easel”, and are never asked who they are.</li>
-          <li>Step the class through an activity and see answers arrive as anonymous tallies.</li>
-        </ul>
-        <p class="status-line"><strong>Status:</strong> this portal runs as a local preview only. It is not yet hosted, and it is not yet connected to the Roblox game. Accounts are by invitation from MOTHERDISC.</p>
-        <p><a href="/masterworks/educators/">Read the public overview for educators</a> · <a href="/join">Students: join with a code</a></p>
+        <h1>Teach looking at art.</h1>
+        <ol class="steps3">
+          <li><b>1</b><span>Pick an activity</span></li>
+          <li><b>2</b><span>Show the class code</span></li>
+          <li><b>3</b><span>Pupils join. No names.</span></li>
+        </ol>
+        <p class="small">Preview. Teacher accounts are by invitation. <a href="/masterworks/educators/">About classroom use</a> · <a href="/join">Pupils: join a class</a></p>
       </div>
       <form method="post" action="/teachers/sign-in" class="panel form">
-        <h2>Sign in</h2>
+        <h2>Teacher sign-in</h2>
         ${alert(error)}${alert(notice, 'ok')}
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="username" required value="${email || ''}">
         <label for="password">Password</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required>
         <button class="btn" type="submit">Sign in</button>
-        <p class="small">No account? Teacher accounts are created from a personal invitation link. There is no shared password.</p>
       </form>
     </section>`,
   });
@@ -147,32 +143,23 @@ export function dashboard(ctx, { classrooms, activities, now, error }) {
         : html`<span class="muted">Ended · ${c.participantCount} took part</span>`}
     </li>`;
   return layout({
-    title: 'Classroom sessions',
+    title: 'My classrooms',
     ctx,
     body: html`
-    <p class="eyebrow">Teacher portal</p>
-    <h1>Classroom sessions</h1>
-    <section class="split">
-      <div>
-        <h2>Open now</h2>
-        ${open.length ? html`<ul class="session-list">${open.map(row)}</ul>` : html`<p class="muted">No open sessions. Start one when your class is ready.</p>`}
-        ${past.length ? html`<h2>Recently ended</h2><ul class="session-list">${past.map(row)}</ul>
-          <p class="small">Ended sessions and every answer in them are deleted automatically one day after they end.</p>` : ''}
-      </div>
-      <form method="post" action="/teachers/classrooms" class="panel form">
-        <h2>Start a session</h2>
-        ${alert(error)}
-        ${csrfField(ctx)}
-        <label for="label">Label (for you only)</label>
-        <input id="label" name="label" maxlength="40" required placeholder="Year 5, Tuesday">
-        <p class="small">Please do not put pupils’ names in the label.</p>
-        <label for="activityId">Activity</label>
-        <select id="activityId" name="activityId" required>
-          ${activities.map((a) => html`<option value="${a.id}">${a.title} (${a.duration})</option>`)}
-        </select>
-        <button class="btn" type="submit">Create join code</button>
-        <p class="small">The code works for three hours or until you end the session.</p>
-      </form>
+    <h1>Welcome, ${ctx.teacher.name}.</h1>
+    ${alert(error)}
+    <p class="primary-row"><a class="btn btn-big" href="/teachers/resources">Start a classroom</a></p>
+    <ul class="tiles4">
+      <li><a href="#classrooms"><strong>My classrooms</strong><span>${open.length} open now</span></a></li>
+      <li><a href="/teachers/resources"><strong>Learning activities</strong><span>${activities.length} to choose from</span></a></li>
+      <li class="off" aria-disabled="true"><strong>Classroom results</strong><span>Coming soon</span></li>
+      <li><a href="/teachers/help"><strong>Help</strong><span>Getting started</span></a></li>
+    </ul>
+    <section id="classrooms">
+      <h2>My classrooms</h2>
+      ${open.length ? html`<ul class="session-list">${open.map(row)}</ul>` : html`<p class="muted">Nothing open. Choose an activity to start a classroom.</p>`}
+      ${past.length ? html`<details class="past"><summary>Ended (${past.length})</summary><ul class="session-list">${past.map(row)}</ul>
+        <p class="small">Ended classrooms are deleted automatically a day later.</p></details>` : ''}
     </section>`,
   });
 }
@@ -187,26 +174,26 @@ export function classroomPage(ctx, { classroom: c, open, activity, step, partici
     ctx,
     script: open ? '/assets/js/teacher-live.js' : null,
     body: html`
-    <p class="eyebrow"><a href="/teachers/dashboard">Classroom sessions</a> / ${activity.title}</p>
-    <h1>${c.label}</h1>
+    <p class="eyebrow"><a href="/teachers/dashboard">My classrooms</a> / ${activity.title}</p>
     ${open
-      ? html`<section class="code-hero" aria-label="Join code">
-          <div><p class="small">Students go to <strong>/join</strong> on this site and type</p>
-            <p class="code-big" aria-label="Join code ${c.code.split('').join(' ')}">${c.code}</p></div>
+      ? html`<h1>Your classroom is ready!</h1>
+        <section class="code-hero" aria-label="Class code">
+          <div><p class="small">Ask pupils to go to <strong>${'/join'}</strong> and enter this code</p>
+            <p class="code-big" aria-label="Class code ${c.code.split('').join(' ')}">${c.code}</p></div>
           <div class="code-meta">
-            <p><span id="count">${participants.length}</span> joined · ${mins(c.expiresAt - now)} min left${c.locked ? ' · closed to new joiners' : ''}</p>
-            <p>${c.locked ? action('unlock', 'Reopen joining') : action('lock', 'Close joining')} ${action('end', 'End session', '', 'btn btn-danger')}</p>
+            <p class="waiting"><span id="count">${participants.length}</span> joined${participants.length ? '' : ' · waiting for pupils'}${c.locked ? ' · joining closed' : ''}</p>
+            <p>${c.locked ? action('unlock', 'Reopen joining') : action('lock', 'Close joining')} ${action('end', 'End classroom', '', 'btn btn-danger')}</p>
           </div>
         </section>`
-      : html`<p class="alert alert-ok">This session has ended. Its join code no longer works and students have been signed out of it.</p>`}
+      : html`<h1>${c.label}</h1><p class="alert alert-ok">This classroom has ended. Its code no longer works.</p>`}
 
     <section class="split wide-left" id="live" data-classroom="${c.id}" data-step="${c.step}">
       <div>
         <h2>Step ${c.step + 1} of ${activity.steps.length}: ${step.title}</h2>
         <div class="panel teach">
-          <h3>Say and do</h3>
+          <h3>Say to the class</h3>
           ${step.teacherScript.map((line) => html`<p>${line}</p>`)}
-          <h3>On student screens now</h3>
+          <h3>Pupils see</h3>
           <p class="quote">${step.studentPrompt}</p>
           ${tally
             ? html`<h3>Answers <span class="muted">(<span id="answered">${answered}</span> of <span id="total">${participants.length}</span>)</span></h3>
@@ -214,7 +201,7 @@ export function classroomPage(ctx, { classroom: c, open, activity, step, partici
                 <span class="bar"><span class="bar-fill" data-tally="${i}" data-n="${tally[i]}"></span></span>
                 <strong data-tally-n="${i}">${tally[i]}</strong></li>`)}</ol>
               <p class="small">${step.discuss || ''}</p>`
-            : html`<p class="small">This step is a discussion or in-game task; there is nothing for students to submit.</p>`}
+            : html`<p class="small">Discussion step. Nothing for pupils to send.</p>`}
         </div>
         ${open
           ? html`<p class="step-nav">
@@ -224,33 +211,68 @@ export function classroomPage(ctx, { classroom: c, open, activity, step, partici
           : ''}
       </div>
       <aside>
-        <h2>In the room</h2>
+        <h2>Joined</h2>
         ${participants.length
           ? html`<ul class="roster" id="roster">${participants.map((p) => html`<li data-pid="${p.id}">
               <span class="dot ${Number.isInteger(p.responses[step.id]) ? 'on' : ''}" aria-hidden="true"></span>
               <span>${p.nickname}</span>
               ${open ? action('remove', 'Remove', p.id, 'linkish') : ''}</li>`)}</ul>`
           : html`<p class="muted" id="roster-empty">Nobody has joined yet.</p>`}
-        <p class="small">Nicknames are assigned at random. The portal does not know which pupil is which, and neither does MOTHERDISC.</p>
+        <p class="small">Nicknames are random. Nobody is identified.</p>
       </aside>
     </section>`,
   });
 }
 
-export function resourceIndex(ctx, { resources, activities }) {
+const ACT_IMG = { 'colour-and-emotion': '/assets/masterworks/mw-reveal.jpg', 'first-look': '/assets/masterworks/mw-binder.jpg', 'my-favourite': '/assets/masterworks/mw-plaza.jpg' };
+const ACT_GOAL = { 'colour-and-emotion': 'Notice how colour makes a picture feel.', 'first-look': 'Look closely before talking.', 'my-favourite': 'Say what draws you to a picture.' };
+
+export function resourceIndex(ctx, { resources, activities, error }) {
   return layout({
-    title: 'Lessons and resources',
+    title: 'Learning activities',
     ctx,
     body: html`
-    <p class="eyebrow">Teacher portal</p>
-    <h1>Lessons and resources</h1>
-    <h2>Guides</h2>
-    <ul class="resource-list">${resources.filter((r) => r.kind === 'guide').map((r) => html`<li><a href="/teachers/resources/${r.id}"><strong>${r.title}</strong></a><span>${r.summary}</span></li>`)}</ul>
-    <h2>Lesson plans</h2>
-    <ul class="resource-list">${resources.filter((r) => r.kind === 'lesson').map((r) => html`<li><a href="/teachers/resources/${r.id}"><strong>${r.title}</strong></a><span>${r.meta}</span><span>${r.summary}</span></li>`)}</ul>
-    <h2>Live activities</h2>
-    <p>These run as a classroom session with a join code. Start one from <a href="/teachers/dashboard">Classroom sessions</a>.</p>
-    <ul class="resource-list">${activities.map((a) => html`<li><strong>${a.title}</strong><span>${a.duration} · ${a.ages}</span><span>${a.summary}</span></li>`)}</ul>`,
+    <h1>Choose an activity</h1>
+    ${alert(error)}
+    <ul class="act-grid">${activities.map((a) => html`<li class="act">
+      <img src="${ACT_IMG[a.id] || '/assets/masterworks/mw-plaza.jpg'}" alt="" width="928" height="522" loading="lazy">
+      <div class="act-body">
+        <h2>${a.title}</h2>
+        <p class="act-goal">${ACT_GOAL[a.id] || ''}</p>
+        <p class="act-meta"><span>${a.duration}</span><span>${a.ages.replace('Suggested ages', 'Ages')}</span></p>
+        <form method="post" action="/teachers/classrooms" class="act-form">
+          ${csrfField(ctx)}<input type="hidden" name="activityId" value="${a.id}">
+          <label for="l-${a.id}" class="vh">Class name</label>
+          <input id="l-${a.id}" name="label" maxlength="40" placeholder="Class name (optional)" autocomplete="off">
+          <button class="btn" type="submit">Start a classroom</button>
+        </form>
+      </div></li>`)}</ul>
+    <details class="past"><summary>Lesson plans and teaching notes (drafts)</summary>
+      <ul class="resource-list">${resources.map((r) => html`<li><a href="/teachers/resources/${r.id}"><strong>${r.title}</strong></a><span>${r.summary}</span></li>`)}</ul>
+    </details>`,
+  });
+}
+
+export function helpPage(ctx) {
+  return layout({
+    title: 'Help',
+    ctx,
+    body: html`
+    <h1>Getting started</h1>
+    <ol class="help-steps">
+      <li><b>1</b><div><h2>Choose an activity</h2><p>Open <a href="/teachers/resources">Activities</a>, pick one and press <em>Start a classroom</em>.</p></div></li>
+      <li><b>2</b><div><h2>Show the code</h2><p>A big six-character code appears. Put it on the class screen.</p></div></li>
+      <li><b>3</b><div><h2>Pupils join</h2><p>They open the join page, type the code, and get a random nickname. They never type their name.</p></div></li>
+      <li><b>4</b><div><h2>Run the activity</h2><p>Read the short prompts aloud, press <em>Next step</em>, and watch answers arrive as anonymous totals.</p></div></li>
+    </ol>
+    <h2>Good to know</h2>
+    <ul class="ticks">
+      <li>A code works for three hours, or until you end the classroom.</li>
+      <li>A code gives pupils no access to teacher pages.</li>
+      <li>Joining from inside MASTERWORKS on Roblox is coming. For now pupils join in a web browser.</li>
+      <li>Saved classroom results are coming. Today you see live answers only.</li>
+    </ul>
+    <p><a class="btn" href="/teachers/resources">Choose an activity</a></p>`,
   });
 }
 
@@ -284,7 +306,7 @@ export function joinPage({ error, code } = {}) {
         <input id="code" name="code" class="code-input" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" required value="${code || ''}">
         <button class="btn" type="submit">Join</button>
       </form>
-      <p class="small">You do not need to type your name. We will give you a nickname for this lesson.</p>
+      <p class="small">No name needed.</p>
     </section>`,
   });
 }

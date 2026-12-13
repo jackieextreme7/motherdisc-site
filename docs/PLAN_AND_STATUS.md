@@ -2,6 +2,9 @@
 
 The studio was Smootison Games and is being rebranded to **MOTHERDISC Interactive** (public name MOTHERDISC). Repo folder, branch and all technical names keep the old name on purpose. Nothing is deployed. No domain, hosting, account or spend exists.
 
+## Overhaul (2026-12-13)
+Visible copy cut by roughly three quarters. Game pages are now logo, art, one line, a "Coming to Roblox" marker and a short gallery. Parent guides were rewritten as one page (`/parents/`) of short questions and answers with no plot detail; difficult CITY 93 detail sits behind an optional disclosure, and the flashing-light warning stays visible. The teacher portal is now: sign in, Start a classroom, choose an activity (picture, aim, time, ages), big class code, live answers. Classroom results are marked "Coming soon"; nothing is faked. Internal integration notes stay out of the public site. No fal.ai imagery was generated: approved game art was enough, and no spend was made.
+
 ## What is real (built here and checked here)
 | Area | State | How it was checked |
 |---|---|---|

@@ -243,6 +243,7 @@ export function createApp({ store, now = Date.now, secureCookies = false, trustP
       if (seg[0] === 'dashboard' && seg.length === 1 && !form) {
         return page(res, 200, views.dashboard(ctx, { classrooms: portal.listClassrooms(teacher), activities: portal.activities, now: now() }));
       }
+      if (seg[0] === 'help' && seg.length === 1 && !form) return page(res, 200, views.helpPage(ctx));
       if (seg[0] === 'resources' && seg.length === 1 && !form) {
         return page(res, 200, views.resourceIndex(ctx, { resources: RESOURCES, activities: portal.activities }));
       }
@@ -257,7 +258,7 @@ export function createApp({ store, now = Date.now, secureCookies = false, trustP
           return redirect(res, `/teachers/classrooms/${c.id}`);
         } catch (err) {
           if (!(err instanceof PortalError)) throw err;
-          return page(res, err.status, views.dashboard(ctx, { classrooms: portal.listClassrooms(teacher), activities: portal.activities, now: now(), error: err.message }));
+          return page(res, err.status, views.resourceIndex(ctx, { resources: RESOURCES, activities: portal.activities, error: err.message }));
         }
       }
       if (seg[0] === 'classrooms' && seg.length === 2) {
