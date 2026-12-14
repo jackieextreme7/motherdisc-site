@@ -16,8 +16,8 @@ const PAGES = [
     desc: 'How MASTERWORKS is meant to be used in a classroom, what exists today, and how the classroom code system protects pupils.' },
   { src: 'parents.html', out: 'parents/index.html', nav: 'parents', css: ['masterworks'], cls: 'g-parents', title: 'Parent guide | MOTHERDISC',
     desc: 'Plain answers for parents about CALAMAMBA, MASTERWORKS and CITY 93: content, other players, spending and privacy.' },
-  { src: 'teachers-soon.html', out: 'teachers/index.html', nav: 'education', css: ['masterworks'], cls: 'g-masterworks', title: 'Teacher tools | MOTHERDISC',
-    desc: 'Teacher tools for MASTERWORKS classrooms are coming soon.' },
+  { src: 'teachers-app.html', out: 'teachers/index.html', nav: 'education', css: ['masterworks', 'teachers'], js: ['teachers'], cls: 'g-masterworks', title: 'Teacher tools | MOTHERDISC',
+    desc: 'Teacher sign-in and classroom codes for MASTERWORKS. In testing.' },
   { src: 'join-soon.html', out: 'join/index.html', nav: 'education', css: ['masterworks'], cls: 'g-masterworks', title: 'Join a class | MOTHERDISC',
     desc: 'Class codes for MASTERWORKS are not open yet.' },
   { src: 'city93.html', out: 'city93/index.html', nav: 'games', css: ['city93'], cls: 'g-city93', title: 'CITY 93 | MOTHERDISC',
@@ -64,6 +64,7 @@ ${body.trim()}
   <nav aria-label="Footer"><a href="/#games">Games</a><a href="/parents/">Parents</a><a href="/masterworks/educators/">Education</a><a href="/teachers/">Teacher sign-in</a><a href="/join">Join a class</a></nav>
   <p>MOTHERDISC Interactive is independent and not affiliated with Roblox Corporation. Roblox is a trademark of Roblox Corporation. This site sets no tracking cookies.</p>
 </div></footer>
+${(p.js || []).map((j) => `<script src="/assets/${j}.js" defer></script>`).join('\n')}
 <script src="/assets/motion.js" defer></script>
 </body>
 </html>

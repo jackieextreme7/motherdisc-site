@@ -1,17 +1,21 @@
 // MOTHERDISC edge Worker. Static pages are served straight from assets;
-// this script only runs for the API paths below (see run_worker_first).
-// v0: placeholder that answers "not available". The classroom API is not built yet.
-const json = (status, body) => new Response(JSON.stringify(body), {
-  status,
-  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' },
-});
+// this script only runs for the API paths (see run_worker_first in wrangler.jsonc).
+import { json } from './lib.js';
+import { supabaseDb } from './db.js';
+import { handleGame } from './game.js';
+import { handleEdu } from './edu.js';
 
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    if (pathname.startsWith('/game/v1/') || pathname.startsWith('/api/edu/v1/')) {
-      return json(404, { ok: false, reason: 'not_available' });
+    const isGame = pathname.startsWith('/game/v1/'), isEdu = pathname.startsWith('/api/edu/v1/');
+    if (!isGame && !isEdu) return env.ASSETS.fetch(request);
+    if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) return json(503, { ok: false, reason: 'not_available' });
+    try {
+      const db = supabaseDb(env);
+      return isGame ? await handleGame(request, env, db) : await handleEdu(request, env, { db });
+    } catch {
+      return json(500, { ok: false, reason: 'server_error' }); // never leak internals
     }
-    return env.ASSETS.fetch(request);
   },
 };

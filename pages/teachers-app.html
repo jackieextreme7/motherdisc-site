@@ -1,0 +1,52 @@
+<section class="tp" id="tp" data-state="boot">
+  <div class="wrap tp-in">
+    <noscript><p class="tp-note">The teacher tools need JavaScript. Nothing is collected without it.</p></noscript>
+    <p class="tp-test"><strong>Test mode.</strong> Classroom mode is still being tested. Students can only join from the MASTERWORKS test build, not the public game.</p>
+
+    <div class="tp-view" data-view="boot"><p class="tp-muted">Loading&hellip;</p></div>
+
+    <div class="tp-view" data-view="login" hidden>
+      <h1>Teacher sign-in</h1>
+      <p class="tp-muted">Accounts are by invitation for now.</p>
+      <form id="login-form" class="tp-card" autocomplete="on">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="tp-btn" type="submit">Sign in</button>
+        <p class="tp-msg" id="login-msg" role="alert"></p>
+      </form>
+    </div>
+
+    <div class="tp-view" data-view="home" hidden>
+      <div class="tp-top"><h1>Welcome, teacher.</h1><button class="tp-link" id="logout" type="button">Sign out</button></div>
+      <h2>Start a classroom</h2>
+      <p class="tp-muted">Pick a lesson. You get a code to share with your class.</p>
+      <ul class="tp-lessons" id="lessons"></ul>
+      <h2>Your classrooms</h2>
+      <ul class="tp-list" id="mine"><li class="tp-muted">None yet.</li></ul>
+    </div>
+
+    <div class="tp-view" data-view="room" hidden>
+      <button class="tp-link" id="back" type="button">&larr; All classrooms</button>
+      <p class="tp-kicker" id="room-title"></p>
+      <h1>Your classroom is ready!</h1>
+      <p class="tp-muted">Students type this code in the MASTERWORKS test build.</p>
+      <p class="tp-code" id="room-code" aria-live="polite" aria-label="Class code"></p>
+      <p class="tp-status" id="room-status" role="status"></p>
+      <div class="tp-ctrl" id="ctrl">
+        <button class="tp-btn" data-cmd="start" type="button">Start</button>
+        <button class="tp-btn alt" data-cmd="pause" type="button">Pause</button>
+        <button class="tp-btn alt" data-cmd="resume" type="button">Resume</button>
+        <button class="tp-btn alt" data-cmd="next" type="button">Next</button>
+        <button class="tp-btn alt" data-cmd="lock" type="button">Lock joining</button>
+        <button class="tp-btn alt" data-cmd="unlock" type="button">Unlock</button>
+        <button class="tp-btn alt" data-cmd="rotateCode" type="button">New code</button>
+        <button class="tp-btn danger" data-cmd="end" type="button">End class</button>
+      </div>
+      <p class="tp-msg" id="room-msg" role="alert"></p>
+      <h2>In the classroom <span id="count"></span></h2>
+      <ul class="tp-players" id="players"><li class="tp-muted">No one yet.</li></ul>
+      <div id="progress" class="tp-progress" hidden></div>
+      <p class="tp-muted">Students appear by a friendly alias such as &ldquo;Red Fox 3&rdquo;. Names are never collected. Saved results are coming soon.</p>
+    </div>
+  </div>
+</section>

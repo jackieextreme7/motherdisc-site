@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teacher tools | MOTHERDISC</title>
-<meta name="description" content="Teacher tools for MASTERWORKS classrooms are coming soon.">
+<meta name="description" content="Teacher sign-in and classroom codes for MASTERWORKS. In testing.">
 <script src="/assets/boot.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/motion.css">
 <link rel="stylesheet" href="/assets/masterworks.css">
+<link rel="stylesheet" href="/assets/teachers.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#e7e6de">
 <meta property="og:site_name" content="MOTHERDISC Interactive">
 <meta property="og:title" content="Teacher tools | MOTHERDISC">
-<meta property="og:description" content="Teacher tools for MASTERWORKS classrooms are coming soon.">
+<meta property="og:description" content="Teacher sign-in and classroom codes for MASTERWORKS. In testing.">
 <meta property="og:image" content="/assets/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -28,23 +29,65 @@
   </nav>
 </div></header>
 <main id="main">
-<section class="edu-hero">
-  <div class="wrap edu-in">
-    <div>
-      <h1>Teacher tools are coming.</h1>
-      <p class="lede">Classroom codes and short art activities for MASTERWORKS. Not open yet.</p>
-      <p class="edu-cta"><a class="mw-btn" href="/masterworks/educators/">About classroom use</a><a class="edu-alt" href="/masterworks/">About MASTERWORKS</a></p>
+<section class="tp" id="tp" data-state="boot">
+  <div class="wrap tp-in">
+    <noscript><p class="tp-note">The teacher tools need JavaScript. Nothing is collected without it.</p></noscript>
+    <p class="tp-test"><strong>Test mode.</strong> Classroom mode is still being tested. Students can only join from the MASTERWORKS test build, not the public game.</p>
+
+    <div class="tp-view" data-view="boot"><p class="tp-muted">Loading&hellip;</p></div>
+
+    <div class="tp-view" data-view="login" hidden>
+      <h1>Teacher sign-in</h1>
+      <p class="tp-muted">Accounts are by invitation for now.</p>
+      <form id="login-form" class="tp-card" autocomplete="on">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="tp-btn" type="submit">Sign in</button>
+        <p class="tp-msg" id="login-msg" role="alert"></p>
+      </form>
     </div>
-    <figure class="mw-frame"><img src="/assets/masterworks/mw-binder.jpg" alt="In-game capture: a leather binder open at Claude Monet with numbered pockets" width="928" height="522"></figure>
+
+    <div class="tp-view" data-view="home" hidden>
+      <div class="tp-top"><h1>Welcome, teacher.</h1><button class="tp-link" id="logout" type="button">Sign out</button></div>
+      <h2>Start a classroom</h2>
+      <p class="tp-muted">Pick a lesson. You get a code to share with your class.</p>
+      <ul class="tp-lessons" id="lessons"></ul>
+      <h2>Your classrooms</h2>
+      <ul class="tp-list" id="mine"><li class="tp-muted">None yet.</li></ul>
+    </div>
+
+    <div class="tp-view" data-view="room" hidden>
+      <button class="tp-link" id="back" type="button">&larr; All classrooms</button>
+      <p class="tp-kicker" id="room-title"></p>
+      <h1>Your classroom is ready!</h1>
+      <p class="tp-muted">Students type this code in the MASTERWORKS test build.</p>
+      <p class="tp-code" id="room-code" aria-live="polite" aria-label="Class code"></p>
+      <p class="tp-status" id="room-status" role="status"></p>
+      <div class="tp-ctrl" id="ctrl">
+        <button class="tp-btn" data-cmd="start" type="button">Start</button>
+        <button class="tp-btn alt" data-cmd="pause" type="button">Pause</button>
+        <button class="tp-btn alt" data-cmd="resume" type="button">Resume</button>
+        <button class="tp-btn alt" data-cmd="next" type="button">Next</button>
+        <button class="tp-btn alt" data-cmd="lock" type="button">Lock joining</button>
+        <button class="tp-btn alt" data-cmd="unlock" type="button">Unlock</button>
+        <button class="tp-btn alt" data-cmd="rotateCode" type="button">New code</button>
+        <button class="tp-btn danger" data-cmd="end" type="button">End class</button>
+      </div>
+      <p class="tp-msg" id="room-msg" role="alert"></p>
+      <h2>In the classroom <span id="count"></span></h2>
+      <ul class="tp-players" id="players"><li class="tp-muted">No one yet.</li></ul>
+      <div id="progress" class="tp-progress" hidden></div>
+      <p class="tp-muted">Students appear by a friendly alias such as &ldquo;Red Fox 3&rdquo;. Names are never collected. Saved results are coming soon.</p>
+    </div>
   </div>
 </section>
-<section class="section"><div class="wrap"><p class="status-line"><strong>Not available yet.</strong> Teacher sign-in and classroom sessions are being built and have not been tested with the live game. Nothing here collects information.</p></div></section>
 </main>
 <footer class="frame-foot"><div class="wrap foot-compact">
   <a href="/" aria-label="MOTHERDISC Interactive, home"><img class="foot-logo" src="/assets/brand/horizontal-color-dark.svg" alt="" width="2000" height="520"></a>
   <nav aria-label="Footer"><a href="/#games">Games</a><a href="/parents/">Parents</a><a href="/masterworks/educators/">Education</a><a href="/teachers/">Teacher sign-in</a><a href="/join">Join a class</a></nav>
   <p>MOTHERDISC Interactive is independent and not affiliated with Roblox Corporation. Roblox is a trademark of Roblox Corporation. This site sets no tracking cookies.</p>
 </div></footer>
+<script src="/assets/teachers.js" defer></script>
 <script src="/assets/motion.js" defer></script>
 </body>
 </html>
