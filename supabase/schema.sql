@@ -128,5 +128,8 @@ begin
     revoke all on all tables in schema public from anon, authenticated;
     revoke all on all sequences in schema public from anon, authenticated;
     revoke execute on all functions in schema public from public, anon, authenticated;
+    grant all on all tables in schema public to service_role;
+    grant all on all sequences in schema public to service_role;
+    grant execute on all functions in schema public to service_role;
   end if;
 end $$;
