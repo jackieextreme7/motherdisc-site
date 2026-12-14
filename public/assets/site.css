@@ -227,3 +227,8 @@ body.home{--bg:var(--ivory);--fg:var(--carbon);--muted:#51566a;--accent:var(--co
 /* every gallery picture fills an identical 16:9 box, whatever the source size */
 .gallery img,.c93-grid img,.mw-walk img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
 .tile img{object-fit:cover}
+
+.legal{max-width:46rem}
+.legal h2{font-size:1.3rem;margin:2rem 0 .5rem}
+.legal li{margin:.5rem 0}
+.legal-note{color:#4b5163;font-size:.92rem;margin-top:2rem}

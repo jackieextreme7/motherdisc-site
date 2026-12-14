@@ -16,6 +16,10 @@ const PAGES = [
     desc: 'How MASTERWORKS is meant to be used in a classroom, what exists today, and how the classroom code system protects pupils.' },
   { src: 'parents.html', out: 'parents/index.html', nav: 'parents', css: ['masterworks'], cls: 'g-parents', title: 'Parent guide | MOTHERDISC',
     desc: 'Plain answers for parents about CALAMAMBA, MASTERWORKS and CITY 93: content, other players, spending and privacy.' },
+  { src: 'privacy.html', out: 'privacy/index.html', nav: '', css: ['masterworks'], cls: 'g-parents', title: 'Privacy | MOTHERDISC',
+    desc: 'What the MOTHERDISC website and classroom tools collect. Draft, not yet legally reviewed.' },
+  { src: 'terms.html', out: 'terms/index.html', nav: '', css: ['masterworks'], cls: 'g-parents', title: 'Terms of use | MOTHERDISC',
+    desc: 'Short terms for the MOTHERDISC website and teacher tools. Draft, not yet legally reviewed.' },
   { src: 'teachers-app.html', out: 'teachers/index.html', nav: 'education', css: ['masterworks', 'teachers'], js: ['teachers'], cls: 'g-masterworks', title: 'Teacher tools | MOTHERDISC',
     desc: 'Teacher sign-in and classroom codes for MASTERWORKS. In testing.' },
   { src: 'join-soon.html', out: 'join/index.html', nav: 'education', css: ['masterworks'], cls: 'g-masterworks', title: 'Join a class | MOTHERDISC',
@@ -61,7 +65,7 @@ ${body.trim()}
 </main>
 <footer class="frame-foot"><div class="wrap foot-compact">
   <a href="/" aria-label="MOTHERDISC Interactive, home"><img class="foot-logo" src="/assets/brand/horizontal-color-dark.svg" alt="" width="2000" height="520"></a>
-  <nav aria-label="Footer"><a href="/#games">Games</a><a href="/parents/">Parents</a><a href="/masterworks/educators/">Education</a><a href="/teachers/">Teacher sign-in</a><a href="/join">Join a class</a></nav>
+  <nav aria-label="Footer"><a href="/#games">Games</a><a href="/parents/">Parents</a><a href="/masterworks/educators/">Education</a><a href="/teachers/">Teacher sign-in</a><a href="/join">Join a class</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
   <p>MOTHERDISC Interactive is independent and not affiliated with Roblox Corporation. Roblox is a trademark of Roblox Corporation. This site sets no tracking cookies.</p>
 </div></footer>
 ${(p.js || []).map((j) => `<script src="/assets/${j}.js" defer></script>`).join('\n')}
