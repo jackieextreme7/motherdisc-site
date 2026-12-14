@@ -16,7 +16,7 @@ export default {
       const have = { SUPABASE_URL: !!env.SUPABASE_URL, SUPABASE_SECRET_KEY: !!env.SUPABASE_SECRET_KEY, SUPABASE_PUBLISHABLE_KEY: !!env.SUPABASE_PUBLISHABLE_KEY, MW_KEY_1: !!env.MW_KEY_1 && env.MW_KEY_1.length >= 32 };
       let dbStatus = 'skipped';
       if (have.SUPABASE_URL && have.SUPABASE_SECRET_KEY) {
-        try { const r = await fetch(`${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/rpc/rate_hit`, { method: 'POST', headers: { apikey: env.SUPABASE_SECRET_KEY, authorization: `Bearer ${env.SUPABASE_SECRET_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify({ p_key: 'health', p_window: 60, p_limit: 5, p_dry: true }) }); dbStatus = r.status; } catch { dbStatus = 'unreachable'; }
+        try { const r = await fetch(`${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/rpc/rate_hit`, { method: 'POST', headers: { apikey: env.SUPABASE_SECRET_KEY, authorization: `Bearer ${env.SUPABASE_SECRET_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify({ p_key: 'health', p_window: 60, p_limit: 5, p_dry: true }) }); dbStatus = r.status; if (!r.ok) dbStatus += ' ' + (await r.text()).slice(0, 200); } catch { dbStatus = 'unreachable'; }
       }
       return json(200, { ok: true, have, dbStatus });
     }
