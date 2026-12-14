@@ -2,6 +2,7 @@
   "name": "motherdisc-site",
   "main": "worker/index.js",
   "keep_vars": true,
+  "vars": { "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_J6jKu9XVbHCUrRGyKtZO8Q_Pn5coP-w" },
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",

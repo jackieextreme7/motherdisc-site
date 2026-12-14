@@ -13,12 +13,12 @@ NOT yet tested against the real Supabase project or a published Roblox experienc
 |---|---|---|
 | `SUPABASE_URL` | Text | the Project URL |
 | `SUPABASE_SECRET_KEY` | Secret | the `sb_secret_...` key |
-| `SUPABASE_PUBLISHABLE_KEY` | Text | the `sb_publishable_...` key (safe to be public) |
+| `SUPABASE_PUBLISHABLE_KEY` | set in `wrangler.jsonc` (public by design) | no dashboard step needed |
 | `MW_KEY_1` | Secret | a new random key for Roblox (see below) |
 | `MW_KEY_2` | Secret | leave empty until rotating |
 
 Make a game key in PowerShell (it prints 64 random hex characters; paste it into Cloudflare as `MW_KEY_1` and later into the Roblox Secret; never into chat or the repo):
-`[Convert]::ToHexString([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).ToLower()`
+`$b = New-Object byte[] 32; [Security.Cryptography.RNGCryptoServiceProvider]::new().GetBytes($b); -join ($b | ForEach-Object { $_.ToString('x2') })` (works on Windows PowerShell 5.1)
 
 ## 3. Teachers
 Supabase, Authentication, Sign In / Providers: public sign-ups OFF. Authentication, Users, Add user: email + password, tick Auto Confirm. Only users you add can sign in at /teachers/.
